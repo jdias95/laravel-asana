@@ -38,3 +38,9 @@ function overrides(array $changes = []): OverrideRules
         ...$changes,
     ]);
 }
+
+/** Creates the webhooks table in the test database, which is empty for every test. */
+function migrateWebhooks(): void
+{
+    (require __DIR__.'/../database/migrations/create_asana_webhooks_table.php')->up();
+}
