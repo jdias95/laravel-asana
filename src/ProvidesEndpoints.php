@@ -15,6 +15,7 @@ use JDias95\LaravelAsana\Endpoints\Budgets;
 use JDias95\LaravelAsana\Endpoints\CustomFields;
 use JDias95\LaravelAsana\Endpoints\CustomFieldSettings;
 use JDias95\LaravelAsana\Endpoints\CustomTypes;
+use JDias95\LaravelAsana\Endpoints\Events;
 use JDias95\LaravelAsana\Endpoints\Exports;
 use JDias95\LaravelAsana\Endpoints\GoalRelationships;
 use JDias95\LaravelAsana\Endpoints\Goals;
@@ -111,6 +112,11 @@ trait ProvidesEndpoints
     public function customTypes(): CustomTypes
     {
         return new CustomTypes($this->client, $this->options);
+    }
+
+    public function events(): Events
+    {
+        return new Events($this->client, $this->options);
     }
 
     public function exports(): Exports

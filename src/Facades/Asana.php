@@ -17,6 +17,7 @@ use JDias95\LaravelAsana\Endpoints\Budgets;
 use JDias95\LaravelAsana\Endpoints\CustomFields;
 use JDias95\LaravelAsana\Endpoints\CustomFieldSettings;
 use JDias95\LaravelAsana\Endpoints\CustomTypes;
+use JDias95\LaravelAsana\Endpoints\Events;
 use JDias95\LaravelAsana\Endpoints\Exports;
 use JDias95\LaravelAsana\Endpoints\GoalRelationships;
 use JDias95\LaravelAsana\Endpoints\Goals;
@@ -71,6 +72,7 @@ use JDias95\LaravelAsana\Endpoints\Workspaces;
  * @method static CustomFieldSettings customFieldSettings()
  * @method static CustomFields customFields()
  * @method static CustomTypes customTypes()
+ * @method static Events events()
  * @method static Exports exports()
  * @method static GoalRelationships goalRelationships()
  * @method static Goals goals()

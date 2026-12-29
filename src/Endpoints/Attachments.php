@@ -5,11 +5,14 @@
 namespace JDias95\LaravelAsana\Endpoints;
 
 use Illuminate\Support\LazyCollection;
+use JDias95\LaravelAsana\Concerns\UploadsAttachments;
 use JDias95\LaravelAsana\Data\Attachment;
 use JDias95\LaravelAsana\Endpoint;
 
 final class Attachments extends Endpoint
 {
+    use UploadsAttachments;
+
     /**
      * @param  list<string>  $fields
      *

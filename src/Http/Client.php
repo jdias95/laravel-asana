@@ -49,6 +49,21 @@ final readonly class Client
     }
 
     /**
+     * Sends a form with files. Laravel sends streams whole again on a retry.
+     *
+     * @param  list<array{name: string, contents: resource|string, filename?: string}>  $parts
+     * @param  list<string>  $fields
+     * @return array<string, mixed>
+     */
+    public function multipart(string $uri, RequestOptions $options, array $parts, array $fields = []): array
+    {
+        return $this->decode(fn (): Response => $this->request('POST', $options)
+            ->withQueryParameters($this->query([], $fields))
+            ->asMultipart()
+            ->post($uri, $parts));
+    }
+
+    /**
      * @template T of AsanaData
      *
      * @param  class-string<T>  $class
