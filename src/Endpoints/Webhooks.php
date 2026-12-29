@@ -7,9 +7,12 @@ namespace JDias95\LaravelAsana\Endpoints;
 use Illuminate\Support\LazyCollection;
 use JDias95\LaravelAsana\Data\Webhook;
 use JDias95\LaravelAsana\Endpoint;
+use JDias95\LaravelAsana\Webhooks\SubscribesToWebhooks;
 
 final class Webhooks extends Endpoint
 {
+    use SubscribesToWebhooks;
+
     /**
      * @param  array{limit?: int, workspace: string, resource?: string}  $query
      * @param  list<string>  $fields

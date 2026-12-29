@@ -1,5 +1,7 @@
 <?php
 
+use JDias95\LaravelAsana\Webhooks\SubscribesToWebhooks;
+
 // Every decision about the generated code that Asana's spec cannot make.
 return [
 
@@ -47,7 +49,9 @@ return [
     ],
 
     // Hand-written methods to add to an endpoint: endpoint class => trait.
-    'traits' => [],
+    'traits' => [
+        'Webhooks' => SubscribesToWebhooks::class,
+    ],
 
     // Data classes that hand-written code needs.
     'classes' => ['Attachment', 'Event'],
