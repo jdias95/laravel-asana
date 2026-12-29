@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Arr;
+use JDias95\LaravelAsana\Generator\OverrideRules;
 use JDias95\LaravelAsana\Generator\Spec;
 use JDias95\LaravelAsana\Tests\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -21,4 +22,19 @@ function spec(array $changes = []): Spec
     }
 
     return new Spec('fixture', $document);
+}
+
+/**
+ * Overrides that suit the made-up spec, with any of them replaced.
+ *
+ * @param  array<string, array<array-key, mixed>>  $changes
+ */
+function overrides(array $changes = []): OverrideRules
+{
+    return new OverrideRules(...[
+        'excludedTags' => ['Command'],
+        'handwritten' => ['uploadFileForWidget'],
+        'schemas' => ['AsanaNamedResource' => 'Reference'],
+        ...$changes,
+    ]);
 }
