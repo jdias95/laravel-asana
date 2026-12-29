@@ -1,0 +1,3 @@
+providers:
+  - JDias95\LaravelAsana\AsanaServiceProvider
+  - JDias95\LaravelAsana\Generator\GeneratorServiceProvider

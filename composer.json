@@ -57,7 +57,7 @@
         "analyse": "phpstan analyse --memory-limit=1G",
         "format": "pint",
         "slop": "sloppy scan --config=sloppy.php",
-        "generate": "@php vendor/bin/testbench asana:generate",
+        "generate": "@php -d memory_limit=1G vendor/bin/testbench asana:generate",
         "check": [
             "pint --test",
             "@analyse",

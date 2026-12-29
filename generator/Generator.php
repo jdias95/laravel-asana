@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 /** Turns Asana's spec into the package's generated files. */
 final readonly class Generator
 {
-    /** @param  list<string>  $known  IDs of the operations that are already released */
+    /** @param  array<int, string>  $known  IDs of the operations that are already released */
     public function __construct(private Spec $spec, private OverrideRules $overrides, private array $known = []) {}
 
     /** @return Collection<string, string> path => contents */

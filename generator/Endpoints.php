@@ -22,7 +22,7 @@ final class Endpoints
     /** @var Collection<string, string> */
     private Collection $accessors;
 
-    /** @param  list<string>  $known  IDs of the operations that are already released */
+    /** @param  array<int, string>  $known  IDs of the operations that are already released */
     public function __construct(
         private readonly Spec $spec,
         private readonly Naming $naming,
