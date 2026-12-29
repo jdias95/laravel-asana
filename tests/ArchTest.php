@@ -18,3 +18,7 @@ $replaced = [
 arch('the package uses facades and support classes')
     ->expect('JDias95\LaravelAsana')
     ->not->toUse($replaced);
+
+arch('the generator uses facades and support classes')
+    ->expect('JDias95\LaravelAsana\Generator')
+    ->not->toUse($replaced);

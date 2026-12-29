@@ -6,5 +6,6 @@ parameters:
     paths:
         - src
         - config
+        - generator
     configDirectories:
         - config

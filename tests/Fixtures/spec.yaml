@@ -1,0 +1,237 @@
+# A small made-up API with the same structure as Asana's spec. Nothing here is copied from Asana.
+openapi: 3.0.0
+info:
+  title: Widgets
+  version: '1.0'
+
+paths:
+  /widgets:
+    parameters:
+      - $ref: '#/components/parameters/pretty'
+    get:
+      tags: [Widgets]
+      operationId: getWidgets
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/fields'
+        - { name: workspace, in: query, required: true, schema: { type: string } }
+        - { name: modified_since, in: query, schema: { type: string, format: date-time } }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/WidgetCompact' } }
+                  next_page: { $ref: '#/components/schemas/NextPage' }
+    post:
+      tags: [Widgets]
+      operationId: createWidget
+      parameters:
+        - $ref: '#/components/parameters/fields'
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { data: { $ref: '#/components/schemas/WidgetRequest' } } }
+      responses:
+        '201': { $ref: '#/components/responses/Widget' }
+
+  /widgets/{widget_gid}:
+    parameters:
+      - $ref: '#/components/parameters/widget_gid'
+      - $ref: '#/components/parameters/pretty'
+    get:
+      tags: [Widgets]
+      operationId: getWidget
+      parameters:
+        - $ref: '#/components/parameters/fields'
+      responses:
+        '200': { $ref: '#/components/responses/Widget' }
+    put:
+      tags: [Widgets]
+      operationId: updateWidget
+      parameters:
+        - $ref: '#/components/parameters/fields'
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { data: { $ref: '#/components/schemas/WidgetRequest' } } }
+      responses:
+        '200': { $ref: '#/components/responses/Widget' }
+    delete:
+      tags: [Widgets]
+      operationId: deleteWidget
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { type: object, properties: { data: { $ref: '#/components/schemas/EmptyResponse' } } }
+
+  /widgets/{widget_gid}/files:
+    parameters:
+      - $ref: '#/components/parameters/widget_gid'
+    post:
+      tags: [Widgets]
+      operationId: uploadFileForWidget
+      requestBody:
+        content:
+          multipart/form-data:
+            schema: { type: object, properties: { file: { type: string, format: binary } } }
+      responses:
+        '200': { $ref: '#/components/responses/Widget' }
+
+  /gadgets/{gadget_gid}/widgets:
+    parameters:
+      - { name: gadget_gid, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Widgets]
+      operationId: getWidgetsForGadget
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/WidgetCompact' } }
+
+  /holders/{holder_gid}:
+    parameters:
+      - { name: holder_gid, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [Widgets]
+      operationId: getHolder
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { type: object, properties: { data: { $ref: '#/components/schemas/HolderResponse' } } }
+
+  /old_widgets/{widget_gid}:
+    parameters:
+      - $ref: '#/components/parameters/widget_gid'
+    get:
+      tags: [Widgets]
+      operationId: getOldWidget
+      deprecated: true
+      responses:
+        '200': { $ref: '#/components/responses/Widget' }
+
+  /widget_commands:
+    post:
+      tags: [Command Widgets]
+      operationId: runWidgetCommand
+      responses:
+        '200': { $ref: '#/components/responses/Widget' }
+
+components:
+  parameters:
+    pretty: { name: opt_pretty, in: query, schema: { type: boolean } }
+    fields: { name: opt_fields, in: query, schema: { type: array, items: { type: string } } }
+    limit: { name: limit, in: query, schema: { type: integer } }
+    offset: { name: offset, in: query, schema: { type: string } }
+    widget_gid: { name: widget_gid, in: path, required: true, schema: { type: string } }
+
+  responses:
+    Widget:
+      content:
+        application/json:
+          schema: { type: object, properties: { data: { $ref: '#/components/schemas/WidgetResponse' } } }
+
+  schemas:
+    EmptyResponse:
+      type: object
+
+    NextPage:
+      type: object
+      nullable: true
+      properties:
+        offset: { type: string }
+
+    AsanaNamedResource:
+      type: object
+      properties:
+        gid: { type: string, readOnly: true }
+        resource_type: { type: string, readOnly: true }
+        name: { type: string }
+
+    WidgetCompact:
+      allOf:
+        - $ref: '#/components/schemas/AsanaNamedResource'
+
+    WidgetBase:
+      allOf:
+        - $ref: '#/components/schemas/WidgetCompact'
+        - type: object
+          required: [name]
+          properties:
+            status: { type: string, enum: [draft, ready] }
+            due_on: { type: string, format: date }
+            size: { type: integer }
+            weight: { type: number }
+            active: { type: boolean }
+            notes: { type: string, nullable: true }
+
+    WidgetResponse:
+      allOf:
+        - $ref: '#/components/schemas/WidgetBase'
+        - type: object
+          properties:
+            created_at: { type: string, format: date-time, readOnly: true }
+            parent:
+              allOf:
+                - $ref: '#/components/schemas/WidgetCompact'
+                - { type: object, description: The widget above this one., nullable: true }
+            gadget: { $ref: '#/components/schemas/GadgetCompact' }
+            children: { type: array, items: { $ref: '#/components/schemas/WidgetCompact' } }
+            box: { type: object, properties: { height: { type: integer }, gid: { type: string } } }
+            photos: { type: array, items: { type: object, properties: { url: { type: string } } } }
+            tags: { type: array, items: { type: string } }
+            ratings: { type: array, items: { type: integer } }
+            settings: { type: object }
+            anything: { description: This has no type. }
+            # Neither of these can be a PHP property.
+            attributes: { type: string }
+            size.unit: { type: string }
+
+    WidgetRequest:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        notes: { type: string, nullable: true }
+        label:
+          oneOf:
+            - { type: string }
+            - { type: object, properties: { gid: { type: string } } }
+        created_at: { type: string, format: date-time, readOnly: true }
+
+    GadgetCompact:
+      allOf:
+        - $ref: '#/components/schemas/AsanaNamedResource'
+        - type: object
+          properties:
+            widgets: { type: array, items: { $ref: '#/components/schemas/WidgetCompact' } }
+
+    WidgetHolder:
+      type: object
+      required: [widget]
+      properties:
+        gid: { type: string }
+        widget: { $ref: '#/components/schemas/WidgetCompact' }
+        parent: { $ref: '#/components/schemas/WidgetCompact' }
+
+    GadgetHolder:
+      type: object
+      required: [gadget]
+      properties:
+        gid: { type: string }
+        gadget: { $ref: '#/components/schemas/GadgetCompact' }
+        parent: { $ref: '#/components/schemas/GadgetCompact' }
+
+    HolderResponse:
+      anyOf:
+        - $ref: '#/components/schemas/WidgetHolder'
+        - $ref: '#/components/schemas/GadgetHolder'
