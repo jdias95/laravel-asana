@@ -11,6 +11,8 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\LazyCollection;
+use JDias95\LaravelAsana\AsanaData;
 use JDias95\LaravelAsana\Exceptions\AsanaException;
 use JDias95\LaravelAsana\Exceptions\AuthenticationException;
 use JDias95\LaravelAsana\Exceptions\ConnectionFailedException;
@@ -44,6 +46,61 @@ final readonly class Client
         }
 
         return $this->decode(fn (): Response => $this->request($method, $options)->send($method, $uri, $payload));
+    }
+
+    /**
+     * @template T of AsanaData
+     *
+     * @param  class-string<T>  $class
+     * @param  array<string, mixed>  $query
+     * @param  array<string, mixed>|null  $data
+     * @param  list<string>  $fields
+     * @return T
+     */
+    public function object(string $class, string $method, string $uri, RequestOptions $options, array $query = [], ?array $data = null, array $fields = []): AsanaData
+    {
+        return new $class(Arr::wrap(Arr::get($this->send($method, $uri, $options, $query, $data, $fields), 'data')));
+    }
+
+    /**
+     * @template T of AsanaData
+     *
+     * @param  class-string<T>  $class
+     * @param  array<string, mixed>  $query
+     * @param  array<string, mixed>|null  $data
+     * @param  list<string>  $fields
+     * @return Collection<int, T>
+     */
+    public function collection(string $class, string $method, string $uri, RequestOptions $options, array $query = [], ?array $data = null, array $fields = []): Collection
+    {
+        return $class::collect(Arr::get($this->send($method, $uri, $options, $query, $data, $fields), 'data'));
+    }
+
+    /**
+     * Nothing is sent until the list is read, and each page is fetched only when it is reached.
+     *
+     * @template T of AsanaData
+     *
+     * @param  class-string<T>  $class
+     * @param  array<string, mixed>  $query
+     * @param  list<string>  $fields
+     * @return LazyCollection<int, T>
+     */
+    public function paginate(string $class, string $uri, RequestOptions $options, array $query = [], array $fields = []): LazyCollection
+    {
+        return LazyCollection::make(function () use ($class, $uri, $options, $query, $fields) {
+            $query += ['limit' => 100];
+
+            do {
+                $body = $this->send('GET', $uri, $options, $query, fields: $fields);
+
+                foreach ($class::collect(Arr::get($body, 'data')) as $item) {
+                    yield $item;
+                }
+
+                $query['offset'] = Arr::get($body, 'next_page.offset');
+            } while ($query['offset'] !== null);
+        });
     }
 
     private function request(string $method, RequestOptions $options): PendingRequest
@@ -80,7 +137,13 @@ final readonly class Client
             throw AsanaException::fromResponse($response);
         }
 
-        return Arr::wrap($response->json());
+        $body = $response->json();
+
+        if (! is_array($body) && $response->body() !== '') {
+            throw new AsanaException("Asana's reply was not JSON.", $response);
+        }
+
+        return Arr::wrap($body);
     }
 
     /**
