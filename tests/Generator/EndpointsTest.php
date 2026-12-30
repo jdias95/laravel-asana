@@ -93,6 +93,12 @@ it('returns nothing when Asana does', function () {
     expect(endpoint('Widgets', spec: [$path => ['type' => 'object']]))->toContain('public function getHolder(string $holderGid): void');
 });
 
+it('returns nothing where overrides.php says that the reply is empty', function () {
+    expect(endpoint('Widgets', overrides: ['emptyReplies' => ['createWidget']]))
+        ->toContain('public function create(array $data): void')
+        ->toContain('$this->client->send(\'POST\', \'/widgets\', $this->options, data: $data);');
+});
+
 it('lists what each method sends, for the tests', function () {
     $endpoints = endpoints();
     $endpoints->build();

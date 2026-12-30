@@ -5,12 +5,13 @@
 namespace Asana\Data;
 
 use Asana\AsanaData;
+use Carbon\CarbonImmutable;
 
 final readonly class CustomFieldDateValue extends AsanaData
 {
     public ?string $date;
 
-    public ?string $date_time;
+    public ?CarbonImmutable $date_time;
 
     /** @param  array<string, mixed>  $attributes */
     public function __construct(array $attributes)
@@ -18,6 +19,6 @@ final readonly class CustomFieldDateValue extends AsanaData
         parent::__construct($attributes);
 
         $this->date = $this->string('date');
-        $this->date_time = $this->string('date_time');
+        $this->date_time = $this->dateTime('date_time');
     }
 }

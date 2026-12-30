@@ -27,7 +27,7 @@ final readonly class MethodWriter
             default => $class ?? 'void',
         };
         $isList = Str::endsWith($returns, 'Collection');
-        $parameters = $this->parameters($operation, isPaged: $send === 'paginate');
+        $parameters = $this->parameters($operation, isPaged: $send === 'paginate', returnsRecord: $class !== null);
 
         return new EndpointMethod(
             code: <<<PHP
@@ -76,6 +76,7 @@ final readonly class MethodWriter
         $item = $this->spec->reference(Arr::array($data, 'items', []));
 
         return match (true) {
+            Collection::make($this->overrides->emptyReplies)->contains($operation['operationId']) => ['send', null],
             $item !== null => [Arr::has($reply, 'properties.next_page') ? 'paginate' : 'collection', $item],
             $record !== null && Arr::array($flat, 'properties', []) !== [] => ['object', $record],
             $record === 'EmptyResponse', $data === ['type' => 'object'] => ['send', null],
@@ -87,7 +88,7 @@ final readonly class MethodWriter
      * @param  array<string, mixed>  $operation
      * @return Collection<int, MethodParameter>
      */
-    private function parameters(array $operation, bool $isPaged): Collection
+    private function parameters(array $operation, bool $isPaged, bool $returnsRecord): Collection
     {
         $query = Collection::make(Arr::array($operation, 'parameters'))->where('in', 'query');
         $settings = $query->except(['opt_fields', 'opt_pretty', ...$isPaged ? ['offset'] : []]);
@@ -96,7 +97,7 @@ final readonly class MethodWriter
             ...$this->ids($operation)->map(fn (string $id): MethodParameter => new MethodParameter("string {$id}", '1')),
             $this->dataParameter($operation),
             $settings->isEmpty() ? null : $this->queryParameter($settings),
-            $query->has('opt_fields') ? new MethodParameter('array $fields = []', null, 'list<string>  $fields', 'fields: $fields') : null,
+            $returnsRecord && $query->has('opt_fields') ? new MethodParameter('array $fields = []', null, 'list<string>  $fields', 'fields: $fields') : null,
         ])->whereNotNull()->values();
     }
 

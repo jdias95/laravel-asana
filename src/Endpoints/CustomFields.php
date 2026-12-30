@@ -129,13 +129,12 @@ final class CustomFields extends Endpoint
 
     /**
      * @param  array{enum_option: string, before_enum_option?: string, after_enum_option?: string}  $data
-     * @param  list<string>  $fields
      *
      * @see https://developers.asana.com/reference/insertenumoptionforcustomfield
      */
-    public function insertEnumOption(string $customFieldGid, array $data, array $fields = []): EnumOption
+    public function insertEnumOption(string $customFieldGid, array $data): void
     {
-        return $this->client->object(EnumOption::class, 'POST', $this->path('/custom_fields/?/enum_options/insert', $customFieldGid), $this->options, data: $data, fields: $fields);
+        $this->client->send('POST', $this->path('/custom_fields/?/enum_options/insert', $customFieldGid), $this->options, data: $data);
     }
 
     /**

@@ -165,7 +165,7 @@ final class DataClasses
         }
 
         return match (Arr::get($flat, 'type')) {
-            'string' => Arr::get($flat, 'format') === 'date-time'
+            'string' => Arr::get($flat, 'format') === 'date-time' || Collection::make($this->overrides->dateTimes)->contains("{$class}.{$name}")
                 ? new DataProperty('?CarbonImmutable', 'dateTime', '2026-01-02T03:04:05.000Z')
                 : new DataProperty('?string', 'string', 'text'),
             'integer' => new DataProperty('?int', 'integer', 7),

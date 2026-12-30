@@ -290,7 +290,7 @@
     },
     "CustomFieldDateValue": {
         "date": "text",
-        "date_time": "text"
+        "date_time": "2026-01-02T03:04:05.000Z"
     },
     "CustomFieldSetting": {
         "gid": "text",

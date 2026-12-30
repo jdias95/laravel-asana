@@ -105,3 +105,11 @@ it('accepts a record without a gid where overrides.php says so', function () {
 
     expect($classes->build()['src/Data/Widget.php'])->toContain('public ?string $gid;')->toContain("\$this->string('gid')");
 });
+
+it('reads text as a date-time where overrides.php says so', function () {
+    $classes = new DataClasses(spec(), new Naming(overrides()), overrides(['dateTimes' => ['Widget.status']]));
+    $classes->need('Widget');
+
+    expect($classes->build()['src/Data/Widget.php'])->toContain('public ?CarbonImmutable $status;')->toContain("\$this->dateTime('status')")
+        ->and($classes->samples()['Widget'])->status->toBe('2026-01-02T03:04:05.000Z')->notes->toBe('text');
+});

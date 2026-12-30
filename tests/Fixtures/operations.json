@@ -447,7 +447,7 @@
             []
         ],
         "url": "/custom_fields/1/enum_options/insert",
-        "returns": "EnumOption",
+        "returns": "void",
         "list": false
     },
     {

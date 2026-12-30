@@ -56,8 +56,14 @@ return [
         'getUsers' => "limitNeeds: ['workspace', 'team']",
     ],
 
+    // Operations that really send back an empty record, although the spec promises a full one, by operation ID.
+    'emptyReplies' => ['insertEnumOptionForCustomField'],
+
     // Data classes whose gid can be missing. Anywhere else, that is an error.
     'optionalGid' => ['AuditLogEventActor'],
+
+    // Date-times that the spec describes as plain text: data class.property.
+    'dateTimes' => ['CustomFieldDateValue.date_time'],
 
     // Handwritten methods to add to an endpoint: endpoint class => trait.
     'traits' => [
