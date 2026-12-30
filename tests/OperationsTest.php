@@ -22,6 +22,6 @@ it('sends every operation as the spec describes', function (array $operation) {
     };
     Http::assertSentCount(1);
     Http::assertSent(fn (Request $request) => $request->method() === $operation['verb']
-        && Str::before($request->url(), '?') === 'https://app.asana.com/api/1.0'.$operation['url']
+        && Str::before($request->url(), '?') === "https://app.asana.com/api/1.0{$operation['url']}"
         && $request->hasHeader('Authorization', 'Bearer test-token'));
 })->with(array_combine(array_column($operations, 'operation'), array_map(fn ($o) => [$o], $operations)));

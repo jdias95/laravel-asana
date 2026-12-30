@@ -89,6 +89,6 @@ final readonly class Generator
     /** @param  Collection<array-key, mixed>  $value */
     private function json(Collection $value): string
     {
-        return $value->toPrettyJson(JSON_UNESCAPED_SLASHES)."\n";
+        return "{$value->toPrettyJson(JSON_UNESCAPED_SLASHES)}\n";
     }
 }

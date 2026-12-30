@@ -7,7 +7,7 @@ use JDias95\LaravelAsana\Generator\Changes;
 function operation(string $method, string $path = '/tasks/{task_gid}', string $verb = 'GET', mixed ...$changes): array
 {
     return [
-        'operation' => $method.'Task', 'verb' => $verb, 'path' => $path, 'endpoint' => 'tasks', 'method' => $method,
+        'operation' => "{$method}Task", 'verb' => $verb, 'path' => $path, 'endpoint' => 'tasks', 'method' => $method,
         'arguments' => ['1'], 'url' => '/tasks/1', 'returns' => 'Task', 'list' => false, ...$changes,
     ];
 }

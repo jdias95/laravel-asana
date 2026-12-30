@@ -110,7 +110,7 @@ final readonly class MethodWriter
         $content = Arr::array($this->spec->resolve(Arr::array($operation, 'requestBody')), 'content');
 
         if (! Arr::has($content, 'application/json')) {
-            throw new RuntimeException(Arr::string($operation, 'operationId').' takes '.Collection::make($content)->keys()->first()
+            throw new RuntimeException("{$operation['operationId']} takes ".Collection::make($content)->keys()->first()
                 .'. Write it by hand and list it under "handwritten" in overrides.php.');
         }
 

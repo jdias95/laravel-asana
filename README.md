@@ -8,7 +8,7 @@ use JDias95\LaravelAsana\Facades\Asana;
 $task = Asana::tasks()->create(['workspace' => $workspaceGid, 'name' => 'Launch', 'due_on' => '2027-03-01']);
 
 foreach (Asana::tasks()->getForProject($projectGid, fields: ['name', 'assignee.name']) as $task) {
-    echo $task->name, ' ', $task->assignee?->name;
+    echo "{$task->name} {$task->assignee?->name}";
 }
 ```
 

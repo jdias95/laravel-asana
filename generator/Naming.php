@@ -45,7 +45,7 @@ final readonly class Naming
             $rest = $rest->replaceMatches($this->wholeWord($noun), '', 1);
         }
 
-        $name = $verb.$rest->replaceMatches('/(For|From|To)$/', '');
+        $name = "{$verb}{$rest->replaceMatches('/(For|From|To)$/', '')}";
         $returnsEverything = $name === 'get' && $noun === $plural && ! Str::endsWith(Arr::string($operation, 'path'), '}');
 
         return $returnsEverything ? 'getAll' : $name;

@@ -93,8 +93,11 @@ final class GenerateCommand extends Command
         $refused = $changes->renamed()->except($overrides->acceptedRenames);
 
         if ($refused->isNotEmpty()) {
-            throw new RuntimeException("Renaming a released method breaks every app that calls it:\n{$refused->join("\n")}\n"
-                ."Keep the old name under \"methods\" in overrides.php or, for a major release, list {$refused->keys()->join(', ')} under \"acceptedRenames\".");
+            throw new RuntimeException(<<<TEXT
+                Renaming a released method breaks every app that calls it:
+                {$refused->join("\n")}
+                Keep the old name under "methods" in overrides.php or, for a major release, list {$refused->keys()->join(', ')} under "acceptedRenames".
+                TEXT);
         }
     }
 
