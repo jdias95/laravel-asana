@@ -96,7 +96,7 @@ final readonly class MethodWriter
         return Collection::make([
             ...$this->ids($operation)->map(fn (string $id): MethodParameter => new MethodParameter("string {$id}", '1')),
             $this->dataParameter($operation),
-            $settings->isEmpty() ? null : $this->queryParameter($settings),
+            $settings->isEmpty() ? null : $this->queryParameter($operation, $settings),
             $returnsRecord && $query->has('opt_fields') ? new MethodParameter('array $fields = []', null, 'list<string>  $fields', 'fields: $fields') : null,
         ])->whereNotNull()->values();
     }
@@ -124,11 +124,23 @@ final readonly class MethodWriter
         return new MethodParameter('array $data', [], "{$shape}  \$data", 'data: $data');
     }
 
-    /** @param  Collection<string, array<string, mixed>>  $settings */
-    private function queryParameter(Collection $settings): MethodParameter
+    /**
+     * @param  array<string, mixed>  $operation
+     * @param  Collection<string, array<string, mixed>>  $settings
+     */
+    private function queryParameter(array $operation, Collection $settings): MethodParameter
     {
         $required = $settings->where('required', true)->keys();
-        $shape = $this->shapes->of(['properties' => $settings->map(fn (array $setting): array => Arr::array($setting, 'schema', []))->all(), 'required' => $required->all()]);
+        $schemas = $settings->map(fn (array $setting, string $name): array => [
+            ...Arr::array($setting, 'schema', []),
+            ...Collection::make($this->overrides->dateTimes)->contains($name) ? ['format' => 'date-time'] : [],
+        ]);
+        $shape = $this->shapes->of(['properties' => $schemas->all(), 'required' => $required->all()]);
+
+        // PHPStan cannot describe a key such as "custom_fields.{gid}.value", so any key has to be allowed.
+        if (Collection::make($this->overrides->customFieldFilters)->contains($operation['operationId'])) {
+            $shape = "{$shape}|array<string, mixed>";
+        }
 
         return new MethodParameter(
             $required->isEmpty() ? 'array $query = []' : 'array $query',

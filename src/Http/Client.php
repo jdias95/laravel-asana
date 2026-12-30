@@ -132,6 +132,7 @@ final readonly class Client
         return Http::baseUrl(self::BASE_URL)
             ->withToken($this->token)
             ->acceptJson()
+            ->withHeaders($options->headers)
             ->timeout($options->timeout)
             ->retry(
                 $options->attempts,
@@ -199,6 +200,11 @@ final readonly class Client
      */
     private function query(array $query, array $fields): array
     {
+        // Asana ignores options it does not know, so field names passed here by mistake would go unnoticed.
+        if (Arr::exists($query, 0)) {
+            throw new AsanaException('Query options need names, such as ["limit" => 50]. To choose fields, pass them as "fields:".');
+        }
+
         return Collection::make($query)
             ->when($fields !== [], fn (Collection $query) => $query->put('opt_fields', $fields))
             ->whereNotNull()

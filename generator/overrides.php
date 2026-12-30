@@ -7,7 +7,7 @@ use Asana\Webhooks\SubscribesToWebhooks;
 // Every decision about the generated code that Asana's spec cannot make.
 return [
 
-    // Tags to leave out, by how they start. "Command" tags repeat other operations for Asana's own command line tool.
+    // Tags to leave out, by how they start. "Command" is a separate Asana product, whose API may still change without notice.
     'excludedTags' => ['Command'],
 
     // Operations written by hand, by operation ID.
@@ -56,14 +56,17 @@ return [
         'getUsers' => "limitNeeds: ['workspace', 'team']",
     ],
 
+    // Searches that also take filters named after a custom field, which the spec only describes in words, by operation ID.
+    'customFieldFilters' => ['searchProjectsForWorkspace', 'searchRecordsForWorkspace', 'searchTasksForWorkspace'],
+
     // Operations that really send back an empty record, although the spec promises a full one, by operation ID.
     'emptyReplies' => ['insertEnumOptionForCustomField'],
 
     // Data classes whose gid can be missing. Anywhere else, that is an error.
     'optionalGid' => ['AuditLogEventActor'],
 
-    // Date-times that the spec describes as plain text: data class.property.
-    'dateTimes' => ['CustomFieldDateValue.date_time'],
+    // Date-times that the spec describes as plain text: data class.property, or the name of a query option.
+    'dateTimes' => ['CustomFieldDateValue.date_time', 'completed_since'],
 
     // Handwritten methods to add to an endpoint: endpoint class => trait.
     'traits' => [

@@ -44,6 +44,20 @@ it('wraps the body in data and sends an empty body as an object', function () {
     Http::assertSent(fn (Request $r) => $r->body() === '{"data":{}}');
 });
 
+it('sends the headers from the config', function () {
+    Http::fake(['*' => Http::response(['data' => []])]);
+    Config::set('asana.headers', ['Asana-Enable' => 'new_thing']);
+    App::make(Client::class)->send('GET', '/tasks', App::make(RequestOptions::class)->with(timeout: 5));
+
+    Http::assertSent(fn (Request $r) => $r->hasHeader('Asana-Enable', 'new_thing') && $r->hasHeader('Authorization', 'Bearer test-token'));
+});
+
+it('refuses field names in the place of query options', function () {
+    Http::fake();
+    expect(fn () => send(query: ['name', 'due_on']))->toThrow(AsanaException::class, 'fields:');
+    Http::assertNothingSent();
+});
+
 it('sends date objects as ISO 8601 at any depth', function () {
     Http::fake(['*' => Http::response(['data' => []])]);
     $date = Date::parse('2026-01-02 03:04:05', 'UTC');

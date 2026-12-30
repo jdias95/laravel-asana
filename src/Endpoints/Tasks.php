@@ -132,7 +132,7 @@ final class Tasks extends Endpoint
     }
 
     /**
-     * @param  array{completed_since?: string, limit?: int}  $query
+     * @param  array{completed_since?: \DateTimeInterface|string, limit?: int}  $query
      * @param  list<string>  $fields
      * @return LazyCollection<int, Task>
      *
@@ -144,7 +144,7 @@ final class Tasks extends Endpoint
     }
 
     /**
-     * @param  array{limit?: int, completed_since?: string}  $query
+     * @param  array{limit?: int, completed_since?: \DateTimeInterface|string}  $query
      * @param  list<string>  $fields
      * @return LazyCollection<int, Task>
      *
@@ -168,7 +168,7 @@ final class Tasks extends Endpoint
     }
 
     /**
-     * @param  array{completed_since?: string, limit?: int}  $query
+     * @param  array{completed_since?: \DateTimeInterface|string, limit?: int}  $query
      * @param  list<string>  $fields
      * @return LazyCollection<int, Task>
      *
@@ -443,7 +443,7 @@ final class Tasks extends Endpoint
      *     is_subtask?: bool,
      *     sort_by?: 'due_date'|'created_at'|'completed_at'|'likes'|'modified_at'|'relevance',
      *     sort_ascending?: bool,
-     * }  $query
+     * }|array<string, mixed>  $query
      * @param  list<string>  $fields
      * @return Collection<int, Task>
      *

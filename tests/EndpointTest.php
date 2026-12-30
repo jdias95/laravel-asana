@@ -24,6 +24,12 @@ it('fetches a page only when it is needed', function () {
     Http::assertSent(fn (Request $r) => $r['limit'] === 100);
 });
 
+it('refuses field names in the place of the query options of a list', function () {
+    Http::fake();
+    expect(fn () => widgets()->getAll(['name'])->all())->toThrow(AsanaException::class, 'fields:');
+    Http::assertNothingSent();
+});
+
 it('follows every page and keeps a given limit', function () {
     Http::fakeSequence()->push(['data' => [['gid' => '1']], 'next_page' => ['offset' => 'abc']])->push(['data' => [['gid' => '2']], 'next_page' => null]);
     expect(widgets()->getAll(['limit' => 1])->pluck('gid')->all())->toBe(['1', '2']);

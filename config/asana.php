@@ -22,6 +22,8 @@ return [
     | "timeout" is in seconds. "attempts" counts every try, including the first.
     | "max_retry_after" is the longest wait, in seconds, that Asana may ask for
     | when it limits requests. Above it, the request fails straight away.
+    | "headers" go with every request, such as "Asana-Enable" or
+    | "Asana-Disable" to choose when an announced change applies to you.
     |
     */
 
@@ -30,6 +32,8 @@ return [
     'attempts' => 3,
 
     'max_retry_after' => 60,
+
+    'headers' => [],
 
     /*
     |--------------------------------------------------------------------------

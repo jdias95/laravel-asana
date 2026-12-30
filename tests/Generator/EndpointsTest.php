@@ -121,6 +121,15 @@ it('requires nothing in an update, because Asana changes only what is sent', fun
         ->toContain('@param  array{name?: string, notes?: string|null, label?: string|array{gid?: string}}  $data');
 });
 
+it('accepts any filter where overrides.php says that a search takes custom fields', function () {
+    expect(endpoint('Widgets', overrides: ['customFieldFilters' => ['getWidgets']]))
+        ->toContain('@param  array{limit?: int, workspace: string, modified_since?: \DateTimeInterface|string}|array<string, mixed>  $query');
+});
+
+it('accepts date objects for a query option where overrides.php says that it is a date-time', function () {
+    expect(endpoint('Widgets', overrides: ['dateTimes' => ['workspace']]))->toContain('workspace: \DateTimeInterface|string,');
+});
+
 it('passes on what overrides.php says about the paging of a list', function () {
     expect(endpoint('Widgets', overrides: ['paging' => ['getWidgets' => 'untilEmpty: true']]))
         ->toContain('\'/widgets\', $this->options, query: $query, fields: $fields, untilEmpty: true);');

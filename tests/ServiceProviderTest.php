@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\File;
 it('has working defaults', function () {
     expect(Config::integer('asana.timeout'))->toBe(30)
         ->and(Config::integer('asana.attempts'))->toBe(3)
-        ->and(Config::integer('asana.max_retry_after'))->toBe(60);
+        ->and(Config::integer('asana.max_retry_after'))->toBe(60)
+        ->and(Config::array('asana.headers'))->toBe([]);
 });
 
 it('publishes the config file', function () {

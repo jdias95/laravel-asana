@@ -14,6 +14,7 @@ final readonly class OverrideRules
      * @param  array<string, string>  $methods
      * @param  array<string, string>  $schemas
      * @param  array<string, string>  $paging
+     * @param  list<string>  $customFieldFilters
      * @param  list<string>  $emptyReplies
      * @param  list<string>  $optionalGid
      * @param  list<string>  $dateTimes
@@ -28,6 +29,7 @@ final readonly class OverrideRules
         public array $methods = [],
         public array $schemas = [],
         public array $paging = [],
+        public array $customFieldFilters = [],
         public array $emptyReplies = [],
         public array $optionalGid = [],
         public array $dateTimes = [],

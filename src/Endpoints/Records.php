@@ -40,7 +40,7 @@ final class Records extends Endpoint
      *     'created_at.after'?: \DateTimeInterface|string,
      *     sort_by?: 'created_at'|'modified_at',
      *     sort_ascending?: bool,
-     * }  $query
+     * }|array<string, mixed>  $query
      * @param  list<string>  $fields
      * @return Collection<int, RecordItem>
      *

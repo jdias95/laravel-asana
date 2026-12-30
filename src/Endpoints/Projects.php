@@ -302,7 +302,7 @@ final class Projects extends Endpoint
      *     start_on?: string|null,
      *     'start_on.before'?: string,
      *     'start_on.after'?: string,
-     * }  $query
+     * }|array<string, mixed>  $query
      * @param  list<string>  $fields
      * @return Collection<int, Project>
      *
