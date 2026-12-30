@@ -4,7 +4,6 @@ namespace JDias95\LaravelAsana\Webhooks;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
@@ -19,7 +18,6 @@ use Illuminate\Support\Facades\Date;
  * @property string|null $secret
  */
 #[Table('asana_webhooks')]
-#[RouteKey('token')]
 #[Fillable('token', 'resource_gid', 'webhook_gid')]
 #[Hidden('secret')]
 class AsanaWebhook extends Model
@@ -38,6 +36,12 @@ class AsanaWebhook extends Model
             ->whereNull('secret')
             ->where('created_at', '>=', Date::now()->subMinutes(5))
             ->update(Arr::only($encrypted, 'secret')) === 1;
+    }
+
+    /** Not the #[RouteKey] attribute: the oldest supported Laravel ignores it, and would put the row's number in the address. */
+    public function getRouteKeyName(): string
+    {
+        return 'token';
     }
 
     /** @return array<string, string> */
