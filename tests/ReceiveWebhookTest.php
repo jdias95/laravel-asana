@@ -98,6 +98,6 @@ it('treats a blank path as off and ignores stray slashes', function (string $pat
 it('offers the migration', function () {
     expect(ServiceProvider::pathsToPublish(AsanaServiceProvider::class, 'asana-migrations'))->toHaveCount(1);
 
-    (require __DIR__.'/../database/migrations/create_asana_webhooks_table.php')->down();
+    (require __DIR__.'/../database/migrations/2026_12_29_000000_create_asana_webhooks_table.php')->down();
     expect(Schema::hasTable('asana_webhooks'))->toBeFalse();
 });

@@ -14,7 +14,7 @@ final class BatchRequests extends Endpoint
      * @param  array{actions?: list<array{
      *     relative_path: string,
      *     method: 'get'|'post'|'put'|'delete'|'patch'|'head',
-     *     data?: array<string, mixed>,
+     *     data?: array<array-key, mixed>,
      *     options?: array{limit?: int, offset?: int, fields?: list<string>},
      * }>}  $data
      * @param  list<string>  $fields

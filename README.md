@@ -78,9 +78,14 @@ Looping over a lazy list twice requests it twice. Use `collect()` to keep the re
 $tasks = Asana::tasks()->getForProject($projectGid)->collect();
 ```
 
+`limit` sets the size of each page, not of the whole list. Asana itself cuts a few lists short without saying so:
+
+- `search()` returns one page of at most 100 results.
+- `users()->getForWorkspace()` and `getForTeam()` stop at 2,000 people. `users()->getAll(['workspace' => $workspaceGid])` returns everyone.
+
 ## Errors and retries
 
-Every failure is an `AsanaException`. The common ones have their own class: `ValidationException`, `AuthenticationException`, `PaymentRequiredException`, `ForbiddenException`, `NotFoundException`, `RateLimitException`, `ConnectionFailedException` and `WebhookException`.
+Every failed request throws an `AsanaException`. The common ones have their own class: `ValidationException`, `AuthenticationException`, `PaymentRequiredException`, `ForbiddenException`, `NotFoundException`, `RateLimitException`, `ConnectionFailedException` and `WebhookException`.
 
 ```php
 use JDias95\LaravelAsana\Exceptions\AsanaException;
@@ -122,7 +127,7 @@ public function handle(): void
 Asana::withToken($user->asana_token)->tasks()->getAll(['assignee' => 'me', 'workspace' => $workspaceGid]);
 ```
 
-This does not change the default token, so it is safe in queue workers and Octane.
+This does not change the default token, so it is safe in queue workers and Octane. Changing `asana.token` in the config while the app runs has no effect.
 
 ## Files
 
@@ -194,8 +199,9 @@ class SyncTask implements ShouldQueue
 Good to know:
 
 - **Queue your listeners.** Asana expects an answer within 10 seconds. If a listener throws, Asana sends the whole batch again.
-- **Do not rely on webhooks alone.** Asana does not promise to deliver every event. If you cannot miss a change, also check for changes from time to time, for example with an event feed.
-- **Asana calls your app back while `subscribe()` is still running.** Your app must be reachable from the internet and able to answer a second request at the same time. `php artisan serve` cannot, unless you set `PHP_CLI_SERVER_WORKERS`.
+- **Do not rely on webhooks alone.** Asana does not promise to deliver every event. Event feeds have the same gaps. If you cannot miss a change, also read the project or task itself from time to time.
+- **Asana calls your app back while `subscribe()` is still running.** Your app must be reachable from the internet and able to answer a second request at the same time. Laravel Herd and other real web servers can. `php artisan serve` cannot on Windows. Elsewhere, set `PHP_CLI_SERVER_WORKERS=4` and add `--no-reload`.
+- **A webhook can disappear.** Asana deletes one whose deliveries keep failing. `Asana::webhooks()->getAll(['workspace' => $workspaceGid])` lists those that still exist.
 - **Do not call `subscribe()` inside a database transaction.** The handshake arrives on another connection, which cannot see the new row yet.
 - **Using a tunnel?** Set `ASANA_WEBHOOK_URL` to its address. Otherwise the package uses `APP_URL`.
 
@@ -236,6 +242,8 @@ $task = Asana::tasks()->create(['workspace' => '2', 'name' => 'Launch']);
 
 Http::assertSent(fn (Request $request) => $request['data']['name'] === 'Launch');
 ```
+
+Every reply needs `data`, even when the method returns nothing: `Http::response(['data' => []])`.
 
 ## Larastan
 

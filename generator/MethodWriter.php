@@ -12,7 +12,7 @@ final readonly class MethodWriter
 {
     private const string ID = '/\{(\w+)}/';
 
-    public function __construct(private Spec $spec, private Shapes $shapes, private DataClasses $classes) {}
+    public function __construct(private Spec $spec, private Shapes $shapes, private DataClasses $classes, private OverrideRules $overrides) {}
 
     /** @param  array<string, mixed>  $operation */
     public function write(string $name, array $operation): EndpointMethod
@@ -115,8 +115,12 @@ final readonly class MethodWriter
         }
 
         $body = $this->spec->flatten(Arr::array($content, 'application/json.schema'));
+        $data = $this->spec->flatten(Arr::array($body, 'properties.data', []));
 
-        return new MethodParameter('array $data', [], $this->shapes->of(Arr::array($body, 'properties.data', [])).'  $data', 'data: $data');
+        // Asana describes creating and updating with one schema, but an update needs only what changes.
+        $shape = $this->shapes->of($operation['verb'] === 'PUT' ? Arr::except($data, 'required') : $data);
+
+        return new MethodParameter('array $data', [], "{$shape}  \$data", 'data: $data');
     }
 
     /** @param  Collection<string, array<string, mixed>>  $settings */
@@ -160,7 +164,7 @@ final readonly class MethodWriter
             $send === 'paginate' ? null : "'{$operation['verb']}'",
             $this->uri($operation),
             '$this->options',
-        ])->concat($parameters->pluck('call'))->whereNotNull()->join(', ');
+        ])->concat($parameters->pluck('call'))->push($this->overrides->paging[Arr::string($operation, 'operationId')] ?? null)->whereNotNull()->join(', ');
 
         return ($class === null ? '' : 'return ')."\$this->client->{$send}({$arguments});";
     }

@@ -37,3 +37,17 @@ it('attaches a link', function () {
             'resource_subtype' => 'external', 'parent' => '1', 'url' => 'https://example.com', 'name' => 'Docs',
         ]);
 });
+
+it('sends a stream that can be read only once whole again on a retry', function () {
+    Sleep::fake();
+    $bodies = [];
+    Http::fake(function (Request $request) use (&$bodies) {
+        $bodies[] = $request->body();
+
+        return count($bodies) === 1 ? Http::response([], 429) : Http::response(['data' => ['gid' => '5']]);
+    });
+
+    Asana::attachments()->upload('1', popen('echo file body', 'r'), 'a.txt');
+
+    expect($bodies)->toHaveCount(2)->each->toContain('file body');
+});

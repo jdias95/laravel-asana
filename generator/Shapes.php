@@ -48,8 +48,8 @@ final readonly class Shapes
                 'number' => 'int|float',
                 'boolean' => 'bool',
                 'array' => 'list<'.$this->describe(Arr::array($schema, 'items', []), $depth + 1).'>',
-                'object' => 'array<string, mixed>',
-                default => $writable->isEmpty() ? 'mixed' : 'array<string, mixed>',
+                'object' => 'array<array-key, mixed>',
+                default => $writable->isEmpty() ? 'mixed' : 'array<array-key, mixed>',
             },
         };
     }

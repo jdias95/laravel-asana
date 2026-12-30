@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 
 /**
@@ -30,11 +30,14 @@ class AsanaWebhook extends Model
      */
     public function claim(string $secret): bool
     {
+        // Encrypted by the cast, so that it is also read back with the same key.
+        $encrypted = (clone $this)->forceFill(['secret' => $secret])->getAttributes();
+
         return static::query()
             ->whereKey($this->getKey())
             ->whereNull('secret')
             ->where('created_at', '>=', Date::now()->subMinutes(5))
-            ->update(['secret' => Crypt::encryptString($secret)]) === 1;
+            ->update(Arr::only($encrypted, 'secret')) === 1;
     }
 
     /** @return array<string, string> */

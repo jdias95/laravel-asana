@@ -9,8 +9,10 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use JDias95\LaravelAsana\Data\Webhook;
 use JDias95\LaravelAsana\Endpoints\Webhooks;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
+use JDias95\LaravelAsana\Exceptions\NotFoundException;
+use JDias95\LaravelAsana\Exceptions\ValidationException;
 use JDias95\LaravelAsana\Exceptions\WebhookException;
+use Throwable;
 
 /** @mixin Webhooks */
 trait SubscribesToWebhooks
@@ -33,14 +35,12 @@ trait SubscribesToWebhooks
 
         try {
             $webhook = $this->completeHandshake($pending, $filters);
-        } catch (AsanaException $exception) {
+        } catch (Throwable $exception) {
             $pending->delete();
 
-            throw $pending->getConnection()->transactionLevel() === 0 ? $exception : new WebhookException(
-                'Could not subscribe inside a database transaction: Asana calls the app back while the webhook is created, and that request cannot see the new row yet. Call subscribe() outside the transaction.',
-                $exception->response,
-                $exception,
-            );
+            throw $exception instanceof ValidationException && $pending->getConnection()->transactionLevel() > 0
+                ? $this->transactionProblem($exception)
+                : $exception;
         }
 
         $pending->update(['webhook_gid' => $webhook->gid]);
@@ -51,7 +51,11 @@ trait SubscribesToWebhooks
     /** Deletes the webhook at Asana, then forgets it here. */
     public function unsubscribe(string $webhookGid): void
     {
-        $this->delete($webhookGid);
+        try {
+            $this->delete($webhookGid);
+        } catch (NotFoundException) {
+            // Already gone: Asana itself deletes a webhook that keeps failing.
+        }
 
         AsanaWebhook::query()->where('webhook_gid', $webhookGid)->delete();
     }
@@ -73,6 +77,16 @@ trait SubscribesToWebhooks
         }
 
         return new Webhook(Arr::wrap(Arr::get($reply, 'data')));
+    }
+
+    /** Asana refuses a webhook when the handshake fails, and inside a transaction it always does. */
+    private function transactionProblem(ValidationException $exception): WebhookException
+    {
+        return new WebhookException(
+            "Asana refused the webhook: {$exception->getMessage()} The likely cause is the open database transaction. Asana calls the app back while the webhook is created, and that request cannot see the new row yet. Call subscribe() outside the transaction.",
+            $exception->response,
+            $exception,
+        );
     }
 
     /** The host comes from the config, never from the current request, which a visitor could forge. */

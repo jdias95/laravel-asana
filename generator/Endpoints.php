@@ -31,7 +31,7 @@ final class Endpoints
         private readonly OverrideRules $overrides,
         private readonly array $known,
     ) {
-        $this->writer = new MethodWriter($spec, $shapes, $classes);
+        $this->writer = new MethodWriter($spec, $shapes, $classes, $overrides);
         $this->operations = Collection::make();
         $this->accessors = Collection::make();
     }

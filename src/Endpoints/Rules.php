@@ -10,7 +10,7 @@ use JDias95\LaravelAsana\Endpoint;
 final class Rules extends Endpoint
 {
     /**
-     * @param  array{resource: string, action_data: array<string, mixed>}  $data
+     * @param  array{resource: string, action_data: array<array-key, mixed>}  $data
      *
      * @see https://developers.asana.com/reference/triggerrule
      */

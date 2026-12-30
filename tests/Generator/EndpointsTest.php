@@ -108,3 +108,14 @@ it('lists what each method sends, for the tests', function () {
         ],
     ]);
 });
+
+it('requires nothing in an update, because Asana changes only what is sent', function () {
+    expect(endpoint('Widgets'))
+        ->toContain('@param  array{name: string, notes?: string|null, label?: string|array{gid?: string}}  $data')
+        ->toContain('@param  array{name?: string, notes?: string|null, label?: string|array{gid?: string}}  $data');
+});
+
+it('passes on what overrides.php says about the paging of a list', function () {
+    expect(endpoint('Widgets', overrides: ['paging' => ['getWidgets' => 'untilEmpty: true']]))
+        ->toContain('\'/widgets\', $this->options, query: $query, fields: $fields, untilEmpty: true);');
+});

@@ -21,7 +21,7 @@ final class Sections extends Endpoint
     }
 
     /**
-     * @param  array{name: string, insert_before?: string, insert_after?: string}  $data
+     * @param  array{name?: string, insert_before?: string, insert_after?: string}  $data
      * @param  list<string>  $fields
      *
      * @see https://developers.asana.com/reference/updatesection

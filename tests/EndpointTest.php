@@ -40,7 +40,7 @@ it('refuses a blank ID before sending', function (string $id) {
     Http::fake();
     expect(fn () => widgets()->get($id))->toThrow(AsanaException::class, 'blank');
     Http::assertNothingSent();
-})->with(['', ' ']);
+})->with(['', ' ', '.', '..']);
 
 it('reports a reply that is not JSON', function () {
     Http::fake(['*' => Http::response('<html>Maintenance</html>')]);
@@ -63,3 +63,10 @@ it('returns a list without pages as a collection', function () {
 
     expect(widgets()->getForGadget('9')->pluck('gid')->all())->toBe(['1', '2']);
 });
+
+it('does not mistake a reply without data for an empty list', function (string $body) {
+    Http::fake(['*' => Http::response($body)]);
+
+    expect(fn () => widgets()->getAll()->all())->toThrow(AsanaException::class, 'data')
+        ->and(fn () => widgets()->getForGadget('9'))->toThrow(AsanaException::class, 'data');
+})->with(['', '{"message":"Down for maintenance"}', '{"data":null}']);

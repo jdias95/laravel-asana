@@ -49,7 +49,7 @@ final readonly class Client
     }
 
     /**
-     * Sends a form with files. Laravel sends streams whole again on a retry.
+     * Sends a form with files. A stream must be seekable, or a retry would send the rest of it.
      *
      * @param  list<array{name: string, contents: resource|string, filename?: string}>  $parts
      * @param  list<string>  $fields
@@ -99,22 +99,27 @@ final readonly class Client
      * @param  class-string<T>  $class
      * @param  array<string, mixed>  $query
      * @param  list<string>  $fields
+     * @param  list<string>  $limitNeeds  filters of which Asana wants at least one before it accepts a limit
+     * @param  bool  $untilEmpty  whether an empty page ends the list, because Asana always offers another
      * @return LazyCollection<int, T>
      */
-    public function paginate(string $class, string $uri, RequestOptions $options, array $query = [], array $fields = []): LazyCollection
+    public function paginate(string $class, string $uri, RequestOptions $options, array $query = [], array $fields = [], array $limitNeeds = [], bool $untilEmpty = false): LazyCollection
     {
-        return LazyCollection::make(function () use ($class, $uri, $options, $query, $fields) {
-            $query += ['limit' => 100];
+        return LazyCollection::make(function () use ($class, $uri, $options, $query, $fields, $limitNeeds, $untilEmpty) {
+            if ($limitNeeds === [] || Collection::make($query)->only($limitNeeds)->whereNotNull()->isNotEmpty()) {
+                $query += ['limit' => 100];
+            }
 
             do {
                 $body = $this->send('GET', $uri, $options, $query, fields: $fields);
+                $items = $class::collect(Arr::get($body, 'data'));
 
-                foreach ($class::collect(Arr::get($body, 'data')) as $item) {
+                foreach ($items as $item) {
                     yield $item;
                 }
 
                 $query['offset'] = Arr::get($body, 'next_page.offset');
-            } while ($query['offset'] !== null);
+            } while ($query['offset'] !== null && ! ($untilEmpty && $items->isEmpty()));
         });
     }
 
@@ -131,7 +136,7 @@ final readonly class Client
             ->retry(
                 $options->attempts,
                 fn (int $attempt, Throwable $exception): int => $this->delay($attempt, $exception),
-                fn (Throwable $exception): bool => $this->shouldRetry($method, $exception, $options),
+                fn (?Throwable $exception): bool => $this->shouldRetry($method, $exception, $options),
                 throw: false,
             );
     }
@@ -144,28 +149,27 @@ final readonly class Client
     {
         try {
             $response = $send();
-        } catch (ConnectionException $exception) {
-            throw new ConnectionFailedException('Could not reach Asana.', previous: $exception);
+        } catch (ConnectionException|RequestException $exception) {
+            throw new ConnectionFailedException('The connection to Asana failed before its whole reply arrived.', previous: $exception);
         }
 
         if ($response->failed()) {
             throw AsanaException::fromResponse($response);
         }
 
-        $body = $response->json();
-
-        if (! is_array($body) && $response->body() !== '') {
-            throw new AsanaException("Asana's reply was not JSON.", $response);
+        // Every reply has "data", even an empty one. Without this check, a maintenance page would look like an empty list.
+        if (! is_array($response->json('data'))) {
+            throw new AsanaException('The reply has no "data", so it is not what Asana promises.', $response);
         }
 
-        return Arr::wrap($body);
+        return Arr::wrap($response->json());
     }
 
     /**
      * A 429 is always safe to repeat, because Asana refused the request. After any other
      * failure a POST may already have been carried out, so it is never sent twice.
      */
-    private function shouldRetry(string $method, Throwable $exception, RequestOptions $options): bool
+    private function shouldRetry(string $method, ?Throwable $exception, RequestOptions $options): bool
     {
         if ($exception instanceof RequestException && $exception->response->tooManyRequests()) {
             return $this->retryAfter($exception) <= $options->maxRetryAfter;

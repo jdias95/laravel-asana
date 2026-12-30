@@ -55,6 +55,7 @@ it('uploads a file', function () {
     $task = Asana::tasks()->create(['projects' => [$this->project], 'name' => 'With a file']);
 
     expect(Asana::attachments()->upload($task->gid, 'Hello', 'résumé.txt', fields: ['name']))->name->toBe('résumé.txt')
+        ->and(Asana::attachments()->upload($task->gid, 'Hello', '100%25 done.txt', fields: ['name']))->name->toBe('100%25 done.txt')
         ->and(Asana::attachments()->attachUrl($task->gid, 'https://example.com', 'Example', fields: ['name']))->name->toBe('Example');
 });
 

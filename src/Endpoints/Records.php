@@ -55,7 +55,7 @@ final class Records extends Endpoint
      * @param  array{
      *     name: string,
      *     table: string,
-     *     custom_fields?: array<string, mixed>,
+     *     custom_fields?: array<array-key, mixed>,
      *     unique_fingerprint?: string,
      *     default_access_level?: 'admin'|'editor'|'commenter'|'viewer',
      * }  $data
@@ -79,7 +79,7 @@ final class Records extends Endpoint
     }
 
     /**
-     * @param  array{name?: string, default_access_level?: 'admin'|'editor'|'commenter'|'viewer', custom_fields?: array<string, mixed>}  $data
+     * @param  array{name?: string, default_access_level?: 'admin'|'editor'|'commenter'|'viewer', custom_fields?: array<array-key, mixed>}  $data
      * @param  list<string>  $fields
      *
      * @see https://developers.asana.com/reference/updaterecord

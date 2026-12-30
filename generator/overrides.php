@@ -50,6 +50,15 @@ return [
         'AsanaResource' => 'Reference',
     ],
 
+    // Extra arguments for Client::paginate(), for lists that do not page like the others, by operation ID.
+    'paging' => [
+        'getAuditLogEvents' => 'untilEmpty: true',
+        'getUsers' => "limitNeeds: ['workspace', 'team']",
+    ],
+
+    // Data classes whose gid can be missing. Anywhere else, that is an error.
+    'optionalGid' => ['AuditLogEventActor'],
+
     // Hand-written methods to add to an endpoint: endpoint class => trait.
     'traits' => [
         'Attachments' => UploadsAttachments::class,

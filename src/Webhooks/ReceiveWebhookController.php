@@ -10,11 +10,11 @@ use JDias95\LaravelAsana\Data\Event as AsanaEvent;
 
 final class ReceiveWebhookController
 {
-    public function __invoke(Request $request, AsanaWebhook $webhook): HttpResponse
+    public function __invoke(Request $request, AsanaWebhook $asanaWebhook): HttpResponse
     {
         $secret = $request->header('X-Hook-Secret');
 
-        return $secret === null || $secret === '' ? $this->receive($request, $webhook) : $this->shakeHands($secret, $webhook);
+        return $secret === null || $secret === '' ? $this->receive($request, $asanaWebhook) : $this->shakeHands($secret, $asanaWebhook);
     }
 
     /** Asana sends the secret once, while it creates the webhook, and expects it back. */

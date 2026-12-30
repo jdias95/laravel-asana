@@ -76,7 +76,7 @@ final class CustomFields extends Endpoint
      *     custom_label?: string|null,
      *     custom_label_position?: 'prefix'|'suffix'|null,
      *     has_notifications_enabled?: bool,
-     *     workspace: string,
+     *     workspace?: string,
      *     owned_by_app?: bool,
      *     people_value?: list<string>,
      *     reference_value?: list<string>,

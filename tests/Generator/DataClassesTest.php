@@ -98,3 +98,10 @@ it('refuses two different records with one name', function () {
 
     expect(fn () => $classes->build())->toThrow(RuntimeException::class, 'WidgetBox');
 });
+
+it('accepts a record without a gid where overrides.php says so', function () {
+    $classes = new DataClasses(spec(), new Naming(overrides()), overrides(['optionalGid' => ['Widget']]));
+    $classes->need('Widget');
+
+    expect($classes->build()['src/Data/Widget.php'])->toContain('public ?string $gid;')->toContain("\$this->string('gid')");
+});

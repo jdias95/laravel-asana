@@ -26,6 +26,6 @@ final class AuditLog extends Endpoint
      */
     public function getEvents(string $workspaceGid, array $query = []): LazyCollection
     {
-        return $this->client->paginate(AuditLogEvent::class, $this->path('/workspaces/?/audit_log_events', $workspaceGid), $this->options, query: $query);
+        return $this->client->paginate(AuditLogEvent::class, $this->path('/workspaces/?/audit_log_events', $workspaceGid), $this->options, query: $query, untilEmpty: true);
     }
 }

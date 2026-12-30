@@ -6,6 +6,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use JDias95\LaravelAsana\Data\Attachment;
 use JDias95\LaravelAsana\Endpoints\Attachments;
+use JDias95\LaravelAsana\Exceptions\AsanaException;
 
 /** @mixin Attachments */
 trait UploadsAttachments
@@ -25,7 +26,7 @@ trait UploadsAttachments
 
         return $this->attach([
             ['name' => 'parent', 'contents' => $parentGid],
-            ['name' => 'file', 'contents' => $contents, 'filename' => $needsEncoding ? rawurlencode($filename) : $filename],
+            ['name' => 'file', 'contents' => $this->replayable($contents), 'filename' => $needsEncoding ? rawurlencode($filename) : $filename],
         ], $fields);
     }
 
@@ -44,6 +45,25 @@ trait UploadsAttachments
             ['name' => 'url', 'contents' => $url],
             ['name' => 'name', 'contents' => $name],
         ], $fields);
+    }
+
+    /**
+     * A stream from the network can be read only once, so a retry would send an empty file. A temporary copy can be read again.
+     *
+     * @param  resource|string  $contents
+     * @return resource|string
+     */
+    private function replayable(mixed $contents): mixed
+    {
+        if (is_string($contents) || stream_get_meta_data($contents)['seekable']) {
+            return $contents;
+        }
+
+        $copy = fopen('php://temp', 'w+b') ?: throw new AsanaException('Could not make a temporary copy of the file.');
+        stream_copy_to_stream($contents, $copy);
+        rewind($copy);
+
+        return $copy;
     }
 
     /**

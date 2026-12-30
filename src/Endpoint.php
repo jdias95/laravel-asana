@@ -28,8 +28,9 @@ abstract class Endpoint
     protected function path(string $template, string ...$ids): string
     {
         $encoded = Collection::make($ids)->map(function (string $id) use ($template): string {
-            if (Str::trim($id) === '') {
-                throw new AsanaException("An ID for [{$template}] is blank.");
+            // A dot segment would be removed from the address, which then belongs to another endpoint.
+            if (Collection::make(['', '.', '..'])->containsStrict(Str::trim($id))) {
+                throw new AsanaException("An ID for [{$template}] is blank or only dots.");
             }
 
             return rawurlencode($id);

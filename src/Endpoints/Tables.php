@@ -67,14 +67,14 @@ final class Tables extends Endpoint
      * @param  array{
      *     custom_field: string|array{
      *         name?: string,
-     *         enum_options?: list<array<string, mixed>>,
+     *         enum_options?: list<array<array-key, mixed>>,
      *         id_prefix?: string|null,
      *         input_restrictions?: list<'task'|'project'|'portfolio'|'goal'|'team'|'record'|'note'|'customrecordtype'|'commandticket'|'serviceticket'|'contact'|'release'|'article'|'page'|'meeting'|'artifact'>,
      *         is_formula_field?: bool,
      *         is_lookup_field?: bool,
      *         date_value?: array{date?: string, date_time?: string}|null,
      *         enum_value?: array{name?: string, enabled?: bool, color?: string}|null,
-     *         multi_enum_values?: list<array<string, mixed>>,
+     *         multi_enum_values?: list<array<array-key, mixed>>,
      *         number_value?: int|float|null,
      *         text_value?: string|null,
      *         description?: string,

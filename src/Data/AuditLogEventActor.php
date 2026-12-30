@@ -8,7 +8,7 @@ use JDias95\LaravelAsana\AsanaData;
 
 final readonly class AuditLogEventActor extends AsanaData
 {
-    public string $gid;
+    public ?string $gid;
 
     public ?string $name;
 
@@ -21,7 +21,7 @@ final readonly class AuditLogEventActor extends AsanaData
     {
         parent::__construct($attributes);
 
-        $this->gid = $this->requiredString('gid');
+        $this->gid = $this->string('gid');
         $this->name = $this->string('name');
         $this->actor_type = $this->string('actor_type');
         $this->email = $this->string('email');

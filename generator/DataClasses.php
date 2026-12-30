@@ -152,7 +152,7 @@ final class DataClasses
     /** @param  array<string, mixed>  $schema */
     private function property(string $class, string $name, array $schema): DataProperty
     {
-        if ($name === 'gid' && $this->classes[$class] === null) {
+        if ($name === 'gid' && $this->classes[$class] === null && ! Collection::make($this->overrides->optionalGid)->contains($class)) {
             return new DataProperty('string', 'requiredString', 'text');
         }
 

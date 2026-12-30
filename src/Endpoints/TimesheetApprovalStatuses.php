@@ -21,7 +21,7 @@ final class TimesheetApprovalStatuses extends Endpoint
     }
 
     /**
-     * @param  array{approval_status: 'submitted'|'draft'|'approved'|'rejected', message?: string}  $data
+     * @param  array{approval_status?: 'submitted'|'draft'|'approved'|'rejected', message?: string}  $data
      * @param  list<string>  $fields
      *
      * @see https://developers.asana.com/reference/updatetimesheetapprovalstatus

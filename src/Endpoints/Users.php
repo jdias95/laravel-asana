@@ -21,7 +21,7 @@ final class Users extends Endpoint
      */
     public function getAll(array $query = [], array $fields = []): LazyCollection
     {
-        return $this->client->paginate(User::class, '/users', $this->options, query: $query, fields: $fields);
+        return $this->client->paginate(User::class, '/users', $this->options, query: $query, fields: $fields, limitNeeds: ['workspace', 'team']);
     }
 
     /**
@@ -36,7 +36,7 @@ final class Users extends Endpoint
     }
 
     /**
-     * @param  array{name?: string, custom_fields?: array<string, mixed>, html_custom_fields?: array<string, mixed>}  $data
+     * @param  array{name?: string, custom_fields?: array<array-key, mixed>, html_custom_fields?: array<array-key, mixed>}  $data
      * @param  array{workspace?: string}  $query
      * @param  list<string>  $fields
      *
@@ -94,7 +94,7 @@ final class Users extends Endpoint
     }
 
     /**
-     * @param  array{name?: string, custom_fields?: array<string, mixed>, html_custom_fields?: array<string, mixed>}  $data
+     * @param  array{name?: string, custom_fields?: array<array-key, mixed>, html_custom_fields?: array<array-key, mixed>}  $data
      * @param  list<string>  $fields
      *
      * @see https://developers.asana.com/reference/updateuserforworkspace

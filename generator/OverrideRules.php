@@ -13,6 +13,8 @@ final readonly class OverrideRules
      * @param  array<string, array{string, string}>  $endpoints
      * @param  array<string, string>  $methods
      * @param  array<string, string>  $schemas
+     * @param  array<string, string>  $paging
+     * @param  list<string>  $optionalGid
      * @param  array<string, class-string>  $traits
      * @param  list<string>  $classes
      * @param  list<string>  $acceptedRenames
@@ -23,6 +25,8 @@ final readonly class OverrideRules
         public array $endpoints = [],
         public array $methods = [],
         public array $schemas = [],
+        public array $paging = [],
+        public array $optionalGid = [],
         public array $traits = [],
         public array $classes = [],
         public array $acceptedRenames = [],

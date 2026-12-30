@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Encryption\Encrypter;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Routing\RouteCollection;
@@ -73,7 +74,7 @@ it('explains a failure inside a database transaction', function () {
     Http::fake(['*/webhooks' => Http::response(['errors' => [['message' => 'The handshake failed']]], 400)]);
 
     expect(fn () => DB::transaction(fn () => Asana::webhooks()->subscribe('12')))->toThrow(function (WebhookException $exception) {
-        expect($exception->getMessage())->toContain('transaction')
+        expect($exception->getMessage())->toContain('transaction')->toContain('The handshake failed')
             ->and($exception->getPrevious())->toBeInstanceOf(ValidationException::class);
     });
     expect(AsanaWebhook::count())->toBe(0);
@@ -115,4 +116,43 @@ it('removes the pending row when the reply has no webhook', function () {
 
     expect(fn () => Asana::webhooks()->subscribe('12'))->toThrow(AsanaException::class);
     expect(AsanaWebhook::count())->toBe(0);
+});
+
+it('forgets a webhook that Asana has already deleted', function () {
+    subscribe();
+    Http::swap(new Factory);
+    Http::fake(['*' => Http::response([], 404)]);
+
+    Asana::webhooks()->unsubscribe('77');
+    expect(AsanaWebhook::count())->toBe(0);
+});
+
+it('removes the pending row after any other error', function () {
+    Http::fake(fn () => throw new LogicException('Not from Asana'));
+
+    expect(fn () => Asana::webhooks()->subscribe('12'))->toThrow(LogicException::class);
+    expect(AsanaWebhook::count())->toBe(0);
+});
+
+it('does not blame a transaction for a failure that has nothing to do with it', function () {
+    Http::fake(['*/webhooks' => Http::response(['errors' => [['message' => 'Missing scope']]], 403)]);
+
+    expect(fn () => DB::transaction(fn () => Asana::webhooks()->subscribe('12')))->toThrow(ForbiddenException::class, 'Missing scope');
+});
+
+it('works in an app that encrypts its models with another key', function () {
+    AsanaWebhook::encryptUsing(new Encrypter(str_repeat('k', 32), 'AES-256-CBC'));
+
+    try {
+        subscribe();
+        expect(AsanaWebhook::sole()->secret)->toBe('s3cret');
+    } finally {
+        AsanaWebhook::encryptUsing(null);
+    }
+});
+
+it('works in an app with its own "webhook" route model', function () {
+    Route::bind('webhook', fn () => abort(404));
+
+    expect(subscribe()->gid)->toBe('77');
 });

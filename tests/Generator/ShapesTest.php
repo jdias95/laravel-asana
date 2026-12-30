@@ -12,7 +12,7 @@ it('describes request values as PHPStan types', function (array $schema, string 
     [['type' => 'string', 'enum' => ['a', 'b']], "'a'|'b'"],
     [['oneOf' => [['type' => 'string'], ['type' => 'object', 'properties' => ['gid' => ['type' => 'string']]]]], 'string|array{gid?: string}'],
     [['type' => 'object', 'required' => ['a'], 'properties' => ['a' => ['type' => 'boolean'], 'b.c' => ['type' => 'number'], 'r' => ['type' => 'string', 'readOnly' => true]]], "array{a: bool, 'b.c'?: int|float}"],
-    [['type' => 'object'], 'array<string, mixed>'],
+    [['type' => 'object'], 'array<array-key, mixed>'],
 ]);
 
 it('puts more than three keys on separate lines', function () {
@@ -29,7 +29,7 @@ it('stops describing objects nested more than three deep', function () {
         $schema = ['type' => 'object', 'properties' => [$key => $schema]];
     }
 
-    expect((new Shapes(spec()))->of($schema))->toBe('array{a?: array{b?: array{c?: array{d?: array<string, mixed>}}}}');
+    expect((new Shapes(spec()))->of($schema))->toBe('array{a?: array{b?: array{c?: array{d?: array<array-key, mixed>}}}}');
 });
 
 it('leaves out null from an enum and names an unknown type mixed', function () {
@@ -41,5 +41,5 @@ it('leaves out null from an enum and names an unknown type mixed', function () {
 it('accepts any keys when every documented key is read-only', function () {
     $schema = ['type' => 'object', 'properties' => ['gid' => ['type' => 'string', 'readOnly' => true]]];
 
-    expect((new Shapes(spec()))->of($schema))->toBe('array<string, mixed>');
+    expect((new Shapes(spec()))->of($schema))->toBe('array<array-key, mixed>');
 });

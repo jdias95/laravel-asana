@@ -1,6 +1,9 @@
 <?php
 
+use GuzzleHttp\Psr7\Response as PsrResponse;
 use Illuminate\Http\Client\Request;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
@@ -121,4 +124,17 @@ it('changes the token and options on a copy', function () {
     $client->send('GET', '/tasks', $options);
 
     expect($timeouts)->toBe(['Bearer other' => 5, 'Bearer test-token' => 30]);
+});
+
+it('reports a reply that was cut off', function () {
+    // What Laravel throws when the connection drops after the status has arrived.
+    Http::fake(fn () => throw new RequestException(new Response(new PsrResponse(403))));
+
+    expect(fn () => send())->toThrow(ConnectionFailedException::class);
+});
+
+it('reports a redirect that leads nowhere', function () {
+    Http::fake(['*' => Http::response('', 304)]);
+
+    expect(fn () => send())->toThrow(AsanaException::class);
 });
