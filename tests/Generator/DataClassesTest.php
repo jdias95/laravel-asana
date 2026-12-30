@@ -1,8 +1,8 @@
 <?php
 
+use Asana\Generator\DataClasses;
+use Asana\Generator\Naming;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Generator\DataClasses;
-use JDias95\LaravelAsana\Generator\Naming;
 
 /** @param  array<string, mixed>  $changes */
 function dataClasses(array $changes = []): DataClasses
@@ -35,8 +35,8 @@ it('always builds the classes that hand-written code needs', function () {
 
 it('marks each file as generated', function () {
     expect(widgetClass())
-        ->toStartWith("<?php\n\n// Generated from Asana's OpenAPI spec. Do not edit: run \"composer generate\".\n\nnamespace JDias95\\LaravelAsana\\Data;\n")
-        ->toContain('use JDias95\LaravelAsana\AsanaData;')
+        ->toStartWith("<?php\n\n// Generated from Asana's OpenAPI spec. Do not edit: run \"composer generate\".\n\nnamespace Asana\\Data;\n")
+        ->toContain('use Asana\AsanaData;')
         ->toContain('final readonly class Widget extends AsanaData');
 });
 

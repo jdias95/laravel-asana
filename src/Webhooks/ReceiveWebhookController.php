@@ -1,12 +1,12 @@
 <?php
 
-namespace JDias95\LaravelAsana\Webhooks;
+namespace Asana\Webhooks;
 
+use Asana\Data\Event as AsanaEvent;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Response;
-use JDias95\LaravelAsana\Data\Event as AsanaEvent;
 
 final class ReceiveWebhookController
 {

@@ -1,9 +1,9 @@
 <?php
 
+use Asana\Generator\OverrideRules;
+use Asana\Generator\Spec;
+use Asana\Tests\TestCase;
 use Illuminate\Support\Arr;
-use JDias95\LaravelAsana\Generator\OverrideRules;
-use JDias95\LaravelAsana\Generator\Spec;
-use JDias95\LaravelAsana\Tests\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 pest()->extend(TestCase::class)->in(__DIR__);

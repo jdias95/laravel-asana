@@ -1,8 +1,8 @@
 <?php
 
+use Asana\Exceptions\AsanaException;
+use Asana\Tests\Fixtures\Widget;
 use Carbon\CarbonImmutable;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
-use JDias95\LaravelAsana\Tests\Fixtures\Widget;
 
 it('converts each kind of value', function () {
     $widget = new Widget(['gid' => 12, 'size' => '7', 'score' => 1.5, 'active' => false, 'created_at' => '2026-01-02T03:04:05.000Z',

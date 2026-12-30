@@ -2,14 +2,14 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\Job;
+use Asana\Data\Task;
+use Asana\Data\TaskDependency;
+use Asana\Endpoint;
 use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\Job;
-use JDias95\LaravelAsana\Data\Task;
-use JDias95\LaravelAsana\Data\TaskDependency;
-use JDias95\LaravelAsana\Endpoint;
 
 final class Tasks extends Endpoint
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\ServiceProvider;

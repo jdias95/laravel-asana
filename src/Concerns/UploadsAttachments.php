@@ -1,12 +1,12 @@
 <?php
 
-namespace JDias95\LaravelAsana\Concerns;
+namespace Asana\Concerns;
 
+use Asana\Data\Attachment;
+use Asana\Endpoints\Attachments;
+use Asana\Exceptions\AsanaException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Data\Attachment;
-use JDias95\LaravelAsana\Endpoints\Attachments;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
 
 /** @mixin Attachments */
 trait UploadsAttachments

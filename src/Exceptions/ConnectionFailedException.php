@@ -1,5 +1,5 @@
 <?php
 
-namespace JDias95\LaravelAsana\Exceptions;
+namespace Asana\Exceptions;
 
 final class ConnectionFailedException extends AsanaException {}

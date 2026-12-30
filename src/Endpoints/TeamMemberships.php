@@ -2,11 +2,11 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\TeamMembership;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\TeamMembership;
-use JDias95\LaravelAsana\Endpoint;
 
 final class TeamMemberships extends Endpoint
 {

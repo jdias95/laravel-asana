@@ -1,10 +1,10 @@
 <?php
 
-namespace JDias95\LaravelAsana\Tests;
+namespace Asana\Tests;
 
+use Asana\AsanaServiceProvider;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
-use JDias95\LaravelAsana\AsanaServiceProvider;
 use Orchestra\Testbench\TestCase as Testbench;
 
 abstract class TestCase extends Testbench

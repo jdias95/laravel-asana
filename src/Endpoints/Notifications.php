@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\MarkNotifications;
+use Asana\Data\Notification;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\MarkNotifications;
-use JDias95\LaravelAsana\Data\Notification;
-use JDias95\LaravelAsana\Endpoint;
 
 final class Notifications extends Endpoint
 {

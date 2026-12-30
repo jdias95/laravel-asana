@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 use Illuminate\Support\Collection;
 
@@ -40,7 +40,7 @@ final readonly class Generator
             PHP)->join("\n");
 
         return DataClasses::HEADER.<<<PHP
-            namespace JDias95\LaravelAsana;
+            namespace Asana;
 
             {$this->imports($accessors)}
 
@@ -57,10 +57,10 @@ final readonly class Generator
         $methods = $accessors->map(fn (string $accessor, string $class): string => " * @method static {$class} {$accessor}()")->join("\n");
 
         return DataClasses::HEADER.<<<PHP
-            namespace JDias95\LaravelAsana\Facades;
+            namespace Asana\Facades;
 
             use Illuminate\Support\Facades\Facade;
-            use JDias95\LaravelAsana\AsanaManager;
+            use Asana\AsanaManager;
             {$this->imports($accessors)}
 
             /**
@@ -83,7 +83,7 @@ final readonly class Generator
     /** @param  Collection<string, string>  $accessors */
     private function imports(Collection $accessors): string
     {
-        return $accessors->keys()->map(fn (string $class): string => "use JDias95\LaravelAsana\Endpoints\\{$class};")->join("\n");
+        return $accessors->keys()->map(fn (string $class): string => "use Asana\Endpoints\\{$class};")->join("\n");
     }
 
     /** @param  Collection<array-key, mixed>  $value */

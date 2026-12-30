@@ -1,12 +1,12 @@
 <?php
 
-namespace JDias95\LaravelAsana;
+namespace Asana;
 
+use Asana\Exceptions\AsanaException;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
 use JsonSerializable;
 
 /**

@@ -1,17 +1,17 @@
 <?php
 
-namespace JDias95\LaravelAsana\Webhooks;
+namespace Asana\Webhooks;
 
+use Asana\Data\Webhook;
+use Asana\Endpoints\Webhooks;
+use Asana\Exceptions\NotFoundException;
+use Asana\Exceptions\ValidationException;
+use Asana\Exceptions\WebhookException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Data\Webhook;
-use JDias95\LaravelAsana\Endpoints\Webhooks;
-use JDias95\LaravelAsana\Exceptions\NotFoundException;
-use JDias95\LaravelAsana\Exceptions\ValidationException;
-use JDias95\LaravelAsana\Exceptions\WebhookException;
 use Throwable;
 
 /** @mixin Webhooks */

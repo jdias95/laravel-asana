@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\ProjectMembership;
+use Asana\Data\ProjectMembershipNormal;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\ProjectMembership;
-use JDias95\LaravelAsana\Data\ProjectMembershipNormal;
-use JDias95\LaravelAsana\Endpoint;
 
 final class ProjectMemberships extends Endpoint
 {

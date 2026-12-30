@@ -1,10 +1,10 @@
 <?php
 
+use Asana\Generator\Spec;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Generator\Spec;
 
 it('merges allOf parts and reads through references', function () {
     expect(spec()->flatten(['$ref' => '#/components/schemas/WidgetResponse'])['properties'])->toHaveKeys(['gid', 'name', 'created_at']);

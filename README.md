@@ -3,7 +3,7 @@
 A typed Laravel SDK for the [Asana API](https://developers.asana.com/reference/rest-api-reference), with webhook support. It covers 270 operations, from tasks and projects to goals, custom fields and audit logs.
 
 ```php
-use JDias95\LaravelAsana\Facades\Asana;
+use Asana\Facades\Asana;
 
 $task = Asana::tasks()->create(['workspace' => $workspaceGid, 'name' => 'Launch', 'due_on' => '2027-03-01']);
 
@@ -88,8 +88,8 @@ $tasks = Asana::tasks()->getForProject($projectGid)->collect();
 Every failed request throws an `AsanaException`. The common ones have their own class: `ValidationException`, `AuthenticationException`, `PaymentRequiredException`, `ForbiddenException`, `NotFoundException`, `RateLimitException`, `ConnectionFailedException` and `WebhookException`.
 
 ```php
-use JDias95\LaravelAsana\Exceptions\AsanaException;
-use JDias95\LaravelAsana\Exceptions\NotFoundException;
+use Asana\Exceptions\AsanaException;
+use Asana\Exceptions\NotFoundException;
 
 try {
     $task = Asana::tasks()->get($taskGid);
@@ -107,7 +107,7 @@ Requests are tried up to three times. When Asana limits your requests, the packa
 In a queued job, let the queue do the waiting instead:
 
 ```php
-use JDias95\LaravelAsana\Exceptions\RateLimitException;
+use Asana\Exceptions\RateLimitException;
 
 public function handle(): void
 {
@@ -182,8 +182,8 @@ Asana::webhooks()->unsubscribe($webhook->gid);
 Then listen for changes:
 
 ```php
+use Asana\Webhooks\AsanaEventReceived;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use JDias95\LaravelAsana\Webhooks\AsanaEventReceived;
 
 class SyncTask implements ShouldQueue
 {

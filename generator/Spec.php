@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Support\Arr;

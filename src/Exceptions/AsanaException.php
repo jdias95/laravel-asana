@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Exceptions;
+namespace Asana\Exceptions;
 
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;

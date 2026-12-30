@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\Job;
+use Asana\Data\ProjectTemplate;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\Job;
-use JDias95\LaravelAsana\Data\ProjectTemplate;
-use JDias95\LaravelAsana\Endpoint;
 
 final class ProjectTemplates extends Endpoint
 {

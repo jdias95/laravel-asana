@@ -1,6 +1,6 @@
 <?php
 
-use JDias95\LaravelAsana\Generator\Shapes;
+use Asana\Generator\Shapes;
 
 it('describes request values as PHPStan types', function (array $schema, string $expected) {
     expect((new Shapes(spec()))->of($schema))->toBe($expected);

@@ -1,7 +1,11 @@
 <?php
 
-namespace JDias95\LaravelAsana\Http;
+namespace Asana\Http;
 
+use Asana\AsanaData;
+use Asana\Exceptions\AsanaException;
+use Asana\Exceptions\AuthenticationException;
+use Asana\Exceptions\ConnectionFailedException;
 use DateTimeInterface;
 use Illuminate\Container\Attributes\Config;
 use Illuminate\Http\Client\ConnectionException;
@@ -12,10 +16,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\AsanaData;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
-use JDias95\LaravelAsana\Exceptions\AuthenticationException;
-use JDias95\LaravelAsana\Exceptions\ConnectionFailedException;
 use SensitiveParameter;
 use stdClass;
 use Throwable;

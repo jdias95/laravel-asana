@@ -40,13 +40,13 @@
     },
     "autoload": {
         "psr-4": {
-            "JDias95\\LaravelAsana\\": "src/"
+            "Asana\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "JDias95\\LaravelAsana\\Generator\\": "generator/",
-            "JDias95\\LaravelAsana\\Tests\\": "tests/"
+            "Asana\\Generator\\": "generator/",
+            "Asana\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -75,10 +75,10 @@
     "extra": {
         "laravel": {
             "aliases": {
-                "Asana": "JDias95\\LaravelAsana\\Facades\\Asana"
+                "Asana": "Asana\\Facades\\Asana"
             },
             "providers": [
-                "JDias95\\LaravelAsana\\AsanaServiceProvider"
+                "Asana\\AsanaServiceProvider"
             ]
         }
     }

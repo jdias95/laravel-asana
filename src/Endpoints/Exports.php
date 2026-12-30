@@ -2,11 +2,11 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
-use JDias95\LaravelAsana\Data\GraphExport;
-use JDias95\LaravelAsana\Data\ResourceExport;
-use JDias95\LaravelAsana\Endpoint;
+use Asana\Data\GraphExport;
+use Asana\Data\ResourceExport;
+use Asana\Endpoint;
 
 final class Exports extends Endpoint
 {

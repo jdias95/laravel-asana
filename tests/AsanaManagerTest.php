@@ -1,11 +1,11 @@
 <?php
 
+use Asana\AsanaManager;
+use Asana\Data\Membership;
+use Asana\Facades\Asana;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
-use JDias95\LaravelAsana\AsanaManager;
-use JDias95\LaravelAsana\Data\Membership;
-use JDias95\LaravelAsana\Facades\Asana;
 
 it('uses another token without changing the default', function () {
     Http::fake(['*' => Http::response(['data' => ['gid' => '1']])]);

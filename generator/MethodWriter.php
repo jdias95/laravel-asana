@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -42,7 +42,7 @@ final readonly class MethodWriter
                 PHP,
             imports: Collection::make([
                 $isList ? "Illuminate\Support\\{$returns}" : null,
-                $class === null ? null : "JDias95\LaravelAsana\Data\\{$class}",
+                $class === null ? null : "Asana\Data\\{$class}",
             ])->whereNotNull()->values()->all(),
             arguments: $parameters->pluck('argument')->whereNotNull()->values()->all(),
             returns: $class ?? 'void',

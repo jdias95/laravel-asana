@@ -2,9 +2,9 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Data;
+namespace Asana\Data;
 
-use JDias95\LaravelAsana\AsanaData;
+use Asana\AsanaData;
 
 final readonly class ProjectBrief extends AsanaData
 {

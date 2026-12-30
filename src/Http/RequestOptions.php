@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Http;
+namespace Asana\Http;
 
 use Illuminate\Container\Attributes\Config;
 

@@ -2,11 +2,11 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\Budget;
+use Asana\Endpoint;
 use Illuminate\Support\Collection;
-use JDias95\LaravelAsana\Data\Budget;
-use JDias95\LaravelAsana\Endpoint;
 
 final class Budgets extends Endpoint
 {

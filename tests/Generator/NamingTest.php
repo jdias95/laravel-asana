@@ -1,7 +1,7 @@
 <?php
 
-use JDias95\LaravelAsana\Generator\Naming;
-use JDias95\LaravelAsana\Generator\OverrideRules;
+use Asana\Generator\Naming;
+use Asana\Generator\OverrideRules;
 
 function naming(): Naming
 {

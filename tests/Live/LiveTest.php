@@ -1,10 +1,10 @@
 <?php
 
+use Asana\Exceptions\PaymentRequiredException;
+use Asana\Facades\Asana;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Exceptions\PaymentRequiredException;
-use JDias95\LaravelAsana\Facades\Asana;
 
 // These call Asana for real. They make their own project and delete it, but use a throwaway workspace anyway:
 // ASANA_TEST_TOKEN=... ASANA_TEST_WORKSPACE=... vendor/bin/pest tests/Live

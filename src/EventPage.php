@@ -1,9 +1,9 @@
 <?php
 
-namespace JDias95\LaravelAsana;
+namespace Asana;
 
+use Asana\Data\Event;
 use Illuminate\Support\Collection;
-use JDias95\LaravelAsana\Data\Event;
 
 /** One page of an event feed. Pass "sync" to the next call to get what happened after it. */
 final readonly class EventPage

@@ -1,13 +1,13 @@
 <?php
 
+use Asana\Exceptions\AsanaException;
+use Asana\Http\Client;
+use Asana\Http\RequestOptions;
+use Asana\Tests\Fixtures\Widgets;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
-use JDias95\LaravelAsana\Http\Client;
-use JDias95\LaravelAsana\Http\RequestOptions;
-use JDias95\LaravelAsana\Tests\Fixtures\Widgets;
 
 function widgets(): Widgets
 {

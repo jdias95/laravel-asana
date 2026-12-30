@@ -1,9 +1,9 @@
 <?php
 
+use Asana\Facades\Asana;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
-use JDias95\LaravelAsana\Facades\Asana;
 
 it('uploads text or a stream, and sends it whole again after a 429', function (mixed $contents) {
     Sleep::fake();

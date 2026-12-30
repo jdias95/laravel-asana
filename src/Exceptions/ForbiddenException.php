@@ -1,5 +1,5 @@
 <?php
 
-namespace JDias95\LaravelAsana\Exceptions;
+namespace Asana\Exceptions;
 
 final class ForbiddenException extends AsanaException {}

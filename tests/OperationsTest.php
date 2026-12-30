@@ -1,9 +1,9 @@
 <?php
 
+use Asana\Facades\Asana;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Facades\Asana;
 
 $operations = json_decode(file_get_contents(__DIR__.'/Fixtures/operations.json'), true);
 

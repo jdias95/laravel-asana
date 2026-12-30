@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana;
+namespace Asana;
 
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;

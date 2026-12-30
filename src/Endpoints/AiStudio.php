@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\AiStudioRun;
+use Asana\Data\AiStudioSeat;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\AiStudioRun;
-use JDias95\LaravelAsana\Data\AiStudioSeat;
-use JDias95\LaravelAsana\Endpoint;
 
 final class AiStudio extends Endpoint
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 /** How one property of a data class is declared, converted and tested. */
 final readonly class DataProperty

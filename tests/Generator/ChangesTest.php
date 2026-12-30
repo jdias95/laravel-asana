@@ -1,7 +1,7 @@
 <?php
 
+use Asana\Generator\Changes;
 use Illuminate\Support\Collection;
-use JDias95\LaravelAsana\Generator\Changes;
 
 /** @return array<string, mixed> */
 function operation(string $method, string $path = '/tasks/{task_gid}', string $verb = 'GET', mixed ...$changes): array

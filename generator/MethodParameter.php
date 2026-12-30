@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 /** One parameter of an endpoint method. */
 final readonly class MethodParameter

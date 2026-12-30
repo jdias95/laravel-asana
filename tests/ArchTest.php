@@ -16,9 +16,9 @@ $replaced = [
 
 // expect([...])->not->toBeUsedIn() fails only when every function is used, so keep this form.
 arch('the package uses facades and support classes')
-    ->expect('JDias95\LaravelAsana')
+    ->expect('Asana')
     ->not->toUse($replaced);
 
 arch('the generator uses facades and support classes')
-    ->expect('JDias95\LaravelAsana\Generator')
+    ->expect('Asana\Generator')
     ->not->toUse($replaced);

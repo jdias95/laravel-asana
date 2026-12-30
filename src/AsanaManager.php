@@ -1,10 +1,10 @@
 <?php
 
-namespace JDias95\LaravelAsana;
+namespace Asana;
 
+use Asana\Http\Client;
+use Asana\Http\RequestOptions;
 use Illuminate\Container\Attributes\Singleton;
-use JDias95\LaravelAsana\Http\Client;
-use JDias95\LaravelAsana\Http\RequestOptions;
 use SensitiveParameter;
 
 /** The entry point to the API, with one method per endpoint. The Asana facade is the short way to reach it. */

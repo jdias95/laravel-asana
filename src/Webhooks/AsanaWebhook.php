@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Webhooks;
+namespace Asana\Webhooks;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;

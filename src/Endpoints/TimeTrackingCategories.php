@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\TimeTrackingCategory;
+use Asana\Data\TimeTrackingEntry;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\TimeTrackingCategory;
-use JDias95\LaravelAsana\Data\TimeTrackingEntry;
-use JDias95\LaravelAsana\Endpoint;
 
 final class TimeTrackingCategories extends Endpoint
 {

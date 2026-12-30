@@ -2,11 +2,11 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\ProjectStatus;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\ProjectStatus;
-use JDias95\LaravelAsana\Endpoint;
 
 final class ProjectStatuses extends Endpoint
 {

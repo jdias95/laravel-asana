@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\Webhook;
+use Asana\Endpoint;
+use Asana\Webhooks\SubscribesToWebhooks;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\Webhook;
-use JDias95\LaravelAsana\Endpoint;
-use JDias95\LaravelAsana\Webhooks\SubscribesToWebhooks;
 
 final class Webhooks extends Endpoint
 {

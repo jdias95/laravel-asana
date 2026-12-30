@@ -1,13 +1,13 @@
 <?php
 
-namespace JDias95\LaravelAsana\Concerns;
+namespace Asana\Concerns;
 
+use Asana\Data\Event;
+use Asana\Endpoints\Events;
+use Asana\EventPage;
+use Asana\Exceptions\AsanaException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use JDias95\LaravelAsana\Data\Event;
-use JDias95\LaravelAsana\Endpoints\Events;
-use JDias95\LaravelAsana\EventPage;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
 
 /** @mixin Events */
 trait ReadsEventFeeds

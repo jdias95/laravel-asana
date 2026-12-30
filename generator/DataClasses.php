@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -91,7 +91,7 @@ final class DataClasses
                 'Collection' => "use Illuminate\Support\Collection;\n",
                 default => null,
             })
-            ->push("use JDias95\LaravelAsana\AsanaData;\n")
+            ->push("use Asana\AsanaData;\n")
             ->whereNotNull()
             ->unique()
             ->sort()
@@ -100,7 +100,7 @@ final class DataClasses
         $assignments = $properties->map(fn (DataProperty $property, string $name): string => $property->assignment($name))->join("\n");
 
         return self::HEADER.<<<PHP
-            namespace JDias95\LaravelAsana\Data;
+            namespace Asana\Data;
 
             {$imports}
             final readonly class {$class} extends AsanaData

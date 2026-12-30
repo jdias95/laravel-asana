@@ -2,10 +2,10 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
-use JDias95\LaravelAsana\Data\Job;
-use JDias95\LaravelAsana\Endpoint;
+use Asana\Data\Job;
+use Asana\Endpoint;
 
 final class Jobs extends Endpoint
 {

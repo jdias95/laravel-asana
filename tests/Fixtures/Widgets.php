@@ -1,10 +1,10 @@
 <?php
 
-namespace JDias95\LaravelAsana\Tests\Fixtures;
+namespace Asana\Tests\Fixtures;
 
+use Asana\Endpoint;
 use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Endpoint;
 
 /** A hand-written stand-in for a generated endpoint. */
 final class Widgets extends Endpoint

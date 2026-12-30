@@ -2,10 +2,10 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Data;
+namespace Asana\Data;
 
+use Asana\AsanaData;
 use Carbon\CarbonImmutable;
-use JDias95\LaravelAsana\AsanaData;
 
 final readonly class ProjectPortfolioSetting extends AsanaData
 {

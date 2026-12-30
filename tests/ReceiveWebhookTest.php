@@ -1,5 +1,8 @@
 <?php
 
+use Asana\AsanaServiceProvider;
+use Asana\Webhooks\AsanaEventReceived;
+use Asana\Webhooks\AsanaWebhook;
 use Illuminate\Routing\RouteCollection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
@@ -11,9 +14,6 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
-use JDias95\LaravelAsana\AsanaServiceProvider;
-use JDias95\LaravelAsana\Webhooks\AsanaEventReceived;
-use JDias95\LaravelAsana\Webhooks\AsanaWebhook;
 
 beforeEach(fn () => migrateWebhooks());
 

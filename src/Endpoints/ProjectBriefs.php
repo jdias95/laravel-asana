@@ -2,10 +2,10 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
-use JDias95\LaravelAsana\Data\ProjectBrief;
-use JDias95\LaravelAsana\Endpoint;
+use Asana\Data\ProjectBrief;
+use Asana\Endpoint;
 
 final class ProjectBriefs extends Endpoint
 {

@@ -1,14 +1,14 @@
 <?php
 
+use Asana\Generator\GenerateCommand;
+use Asana\Generator\GeneratorServiceProvider;
+use Asana\Generator\Spec;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 use Illuminate\Testing\PendingCommand;
-use JDias95\LaravelAsana\Generator\GenerateCommand;
-use JDias95\LaravelAsana\Generator\GeneratorServiceProvider;
-use JDias95\LaravelAsana\Generator\Spec;
 
 beforeEach(function () {
     $this->commit = 'test-'.Str::random(20);

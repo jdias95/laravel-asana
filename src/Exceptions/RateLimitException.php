@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Exceptions;
+namespace Asana\Exceptions;
 
 final class RateLimitException extends AsanaException
 {

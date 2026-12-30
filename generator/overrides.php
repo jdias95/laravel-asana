@@ -1,8 +1,8 @@
 <?php
 
-use JDias95\LaravelAsana\Concerns\ReadsEventFeeds;
-use JDias95\LaravelAsana\Concerns\UploadsAttachments;
-use JDias95\LaravelAsana\Webhooks\SubscribesToWebhooks;
+use Asana\Concerns\ReadsEventFeeds;
+use Asana\Concerns\UploadsAttachments;
+use Asana\Webhooks\SubscribesToWebhooks;
 
 // Every decision about the generated code that Asana's spec cannot make.
 return [

@@ -1,12 +1,12 @@
 <?php
 
-namespace JDias95\LaravelAsana;
+namespace Asana;
 
+use Asana\Exceptions\AsanaException;
+use Asana\Http\Client;
+use Asana\Http\RequestOptions;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
-use JDias95\LaravelAsana\Http\Client;
-use JDias95\LaravelAsana\Http\RequestOptions;
 
 abstract class Endpoint
 {

@@ -2,13 +2,13 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\Reference;
+use Asana\Data\User;
+use Asana\Endpoint;
 use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\Reference;
-use JDias95\LaravelAsana\Data\User;
-use JDias95\LaravelAsana\Endpoint;
 
 final class Users extends Endpoint
 {

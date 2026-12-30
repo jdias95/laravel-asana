@@ -1,8 +1,8 @@
 <?php
 
+use Asana\Facades\Asana;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
-use JDias95\LaravelAsana\Facades\Asana;
 
 it('stops at the end of the audit log, although Asana always offers another page', function () {
     Http::fakeSequence()

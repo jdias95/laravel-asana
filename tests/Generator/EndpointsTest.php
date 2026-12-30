@@ -1,9 +1,9 @@
 <?php
 
-use JDias95\LaravelAsana\Generator\DataClasses;
-use JDias95\LaravelAsana\Generator\Endpoints;
-use JDias95\LaravelAsana\Generator\Naming;
-use JDias95\LaravelAsana\Generator\Shapes;
+use Asana\Generator\DataClasses;
+use Asana\Generator\Endpoints;
+use Asana\Generator\Naming;
+use Asana\Generator\Shapes;
 
 /**
  * @param  array<string, mixed>  $spec

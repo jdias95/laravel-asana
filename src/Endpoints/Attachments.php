@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Concerns\UploadsAttachments;
+use Asana\Data\Attachment;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Concerns\UploadsAttachments;
-use JDias95\LaravelAsana\Data\Attachment;
-use JDias95\LaravelAsana\Endpoint;
 
 final class Attachments extends Endpoint
 {

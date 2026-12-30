@@ -1,5 +1,15 @@
 <?php
 
+use Asana\Exceptions\AsanaException;
+use Asana\Exceptions\AuthenticationException;
+use Asana\Exceptions\ConnectionFailedException;
+use Asana\Exceptions\ForbiddenException;
+use Asana\Exceptions\NotFoundException;
+use Asana\Exceptions\PaymentRequiredException;
+use Asana\Exceptions\RateLimitException;
+use Asana\Exceptions\ValidationException;
+use Asana\Http\Client;
+use Asana\Http\RequestOptions;
 use GuzzleHttp\Psr7\Response as PsrResponse;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
@@ -10,16 +20,6 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
-use JDias95\LaravelAsana\Exceptions\AuthenticationException;
-use JDias95\LaravelAsana\Exceptions\ConnectionFailedException;
-use JDias95\LaravelAsana\Exceptions\ForbiddenException;
-use JDias95\LaravelAsana\Exceptions\NotFoundException;
-use JDias95\LaravelAsana\Exceptions\PaymentRequiredException;
-use JDias95\LaravelAsana\Exceptions\RateLimitException;
-use JDias95\LaravelAsana\Exceptions\ValidationException;
-use JDias95\LaravelAsana\Http\Client;
-use JDias95\LaravelAsana\Http\RequestOptions;
 
 function send(string $method = 'GET', array $query = [], ?array $data = null, array $fields = []): array
 {

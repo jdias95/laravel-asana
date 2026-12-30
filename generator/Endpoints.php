@@ -1,11 +1,11 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
+use Asana\Endpoint;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Endpoint;
 use RuntimeException;
 
 /**
@@ -118,7 +118,7 @@ final class Endpoints
             ->join("\n");
 
         return DataClasses::HEADER.<<<PHP
-            namespace JDias95\LaravelAsana\Endpoints;
+            namespace Asana\Endpoints;
 
             {$imports}
 

@@ -2,12 +2,12 @@
 
 // Generated from Asana's OpenAPI spec. Do not edit: run "composer generate".
 
-namespace JDias95\LaravelAsana\Endpoints;
+namespace Asana\Endpoints;
 
+use Asana\Data\User;
+use Asana\Data\Workspace;
+use Asana\Endpoint;
 use Illuminate\Support\LazyCollection;
-use JDias95\LaravelAsana\Data\User;
-use JDias95\LaravelAsana\Data\Workspace;
-use JDias95\LaravelAsana\Endpoint;
 
 final class Workspaces extends Endpoint
 {

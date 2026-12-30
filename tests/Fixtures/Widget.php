@@ -1,10 +1,10 @@
 <?php
 
-namespace JDias95\LaravelAsana\Tests\Fixtures;
+namespace Asana\Tests\Fixtures;
 
+use Asana\AsanaData;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
-use JDias95\LaravelAsana\AsanaData;
 
 /** A hand-written stand-in for a generated data class, with one property per conversion. */
 final readonly class Widget extends AsanaData

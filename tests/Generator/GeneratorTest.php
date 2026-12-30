@@ -1,7 +1,7 @@
 <?php
 
+use Asana\Generator\Generator;
 use Illuminate\Support\Str;
-use JDias95\LaravelAsana\Generator\Generator;
 
 it('returns every generated file, sorted by path', function () {
     $files = (new Generator(spec(), overrides(['traits' => ['Extras' => 'App\Extra']])))->files();

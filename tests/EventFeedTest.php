@@ -1,10 +1,10 @@
 <?php
 
+use Asana\Exceptions\AsanaException;
+use Asana\Exceptions\ForbiddenException;
+use Asana\Facades\Asana;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
-use JDias95\LaravelAsana\Exceptions\AsanaException;
-use JDias95\LaravelAsana\Exceptions\ForbiddenException;
-use JDias95\LaravelAsana\Facades\Asana;
 
 it('reads a page of events', function () {
     Http::fake(['*' => Http::response(['data' => [['action' => 'added']], 'sync' => 'next', 'has_more' => true])]);

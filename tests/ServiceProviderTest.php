@@ -1,8 +1,8 @@
 <?php
 
+use Asana\AsanaServiceProvider;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
-use JDias95\LaravelAsana\AsanaServiceProvider;
 
 it('has working defaults', function () {
     expect(Config::integer('asana.timeout'))->toBe(30)

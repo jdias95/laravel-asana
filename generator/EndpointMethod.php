@@ -1,6 +1,6 @@
 <?php
 
-namespace JDias95\LaravelAsana\Generator;
+namespace Asana\Generator;
 
 /** One written endpoint method, and what the tests need to know to call it. */
 final readonly class EndpointMethod
