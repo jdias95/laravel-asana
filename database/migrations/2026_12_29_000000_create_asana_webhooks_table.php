@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('asana_webhooks', function (Blueprint $table): void {
+        Schema::create('asana_webhooks', static function (Blueprint $table): void {
             $table->id();
             $table->string('token')->unique();
             $table->string('resource_gid')->index();
