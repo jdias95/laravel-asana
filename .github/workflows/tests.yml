@@ -22,6 +22,10 @@ jobs:
         os: [ubuntu-latest]
         php: ['8.4', '8.5', '8.6']
         dependencies: [latest, lowest]
+        exclude:
+          # Laravel 13.10 is older than PHP 8.6, which reports deprecations in it.
+          - php: '8.6'
+            dependencies: lowest
         include:
           - os: windows-latest
             php: '8.4'
@@ -32,6 +36,8 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+          # On Windows, PHP comes with these turned off.
+          extensions: fileinfo, pdo_sqlite
       # Without --no-security-blocking, Composer skips the oldest versions and the stated minimum is never tested.
       - run: composer update --no-interaction --no-progress ${{ matrix.dependencies == 'lowest' && '--prefer-lowest --prefer-stable --no-security-blocking' || '' }}
       - run: composer test
