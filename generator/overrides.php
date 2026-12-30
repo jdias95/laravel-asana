@@ -59,14 +59,14 @@ return [
     // Data classes whose gid can be missing. Anywhere else, that is an error.
     'optionalGid' => ['AuditLogEventActor'],
 
-    // Hand-written methods to add to an endpoint: endpoint class => trait.
+    // Handwritten methods to add to an endpoint: endpoint class => trait.
     'traits' => [
         'Attachments' => UploadsAttachments::class,
         'Events' => ReadsEventFeeds::class,
         'Webhooks' => SubscribesToWebhooks::class,
     ],
 
-    // Data classes that hand-written code needs.
+    // Data classes that handwritten code needs.
     'classes' => ['Attachment', 'Event'],
 
     // Operations that may change their method name, by operation ID. Only for a major release.

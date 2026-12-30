@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use RuntimeException;
 use Symfony\Component\Yaml\Yaml;
 
-/** Asana's OpenAPI document. It has no licence, so it stays in the temp folder and never enters the package. */
+/** Asana's OpenAPI document. It has no license, so it stays in the temp folder and never enters the package. */
 final readonly class Spec
 {
     private const string FILE = 'defs/asana_oas.yaml';

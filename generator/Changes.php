@@ -135,7 +135,7 @@ final readonly class Changes
                     ->map(fn (mixed $value, string $property): string => "{$class}::\${$property}")
                     ->values()
                     ->all()
-                : [$class]));
+                : [$class])->all());
     }
 
     /** @param  Operation  $operation */

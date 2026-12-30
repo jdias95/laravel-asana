@@ -5,6 +5,7 @@ namespace JDias95\LaravelAsana\Generator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use JDias95\LaravelAsana\Endpoint;
 use RuntimeException;
 
 /**
@@ -104,7 +105,7 @@ final class Endpoints
         }, Collection::make());
 
         $trait = $this->overrides->traits[$class] ?? null;
-        $imports = Collection::make(['JDias95\LaravelAsana\Endpoint', $trait])
+        $imports = Collection::make([Endpoint::class, $trait])
             ->concat($methods->flatMap(fn (EndpointMethod $method): array => $method->imports))
             ->whereNotNull()
             ->unique()

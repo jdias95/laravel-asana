@@ -20,7 +20,7 @@ composer check
 
 `src/Data`, `src/Endpoints`, `src/Facades` and `src/ProvidesEndpoints.php` are written by `composer generate` from [Asana's OpenAPI spec](https://github.com/Asana/openapi). Never edit them by hand: the next run would undo it, and CI checks for it.
 
-Generating needs only an internet connection. It always uses the version of the spec in `generator/spec.json`, unless you add `--latest`. The spec has no licence, so it stays in your temporary folder. Do not commit it, or copy its descriptions.
+Generating needs only an internet connection. It always uses the version of the spec in `generator/spec.json`, unless you add `--latest`. The spec has no license, so it stays in your temporary folder. Do not commit it, or copy its descriptions.
 
 If the generator meets something it does not understand, it stops and names the operation. Most answers go in `generator/overrides.php`, which explains each setting. To write an operation by hand, add it to a trait in `src/Concerns`, then list the operation and the trait there.
 

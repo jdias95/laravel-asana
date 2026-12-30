@@ -164,7 +164,7 @@ final readonly class MethodWriter
             $send === 'paginate' ? null : "'{$operation['verb']}'",
             $this->uri($operation),
             '$this->options',
-        ])->concat($parameters->pluck('call'))->push($this->overrides->paging[Arr::string($operation, 'operationId')] ?? null)->whereNotNull()->join(', ');
+        ])->concat($parameters->pluck('call')->all())->push($this->overrides->paging[Arr::string($operation, 'operationId')] ?? null)->whereNotNull()->join(', ');
 
         return ($class === null ? '' : 'return ')."\$this->client->{$send}({$arguments});";
     }
