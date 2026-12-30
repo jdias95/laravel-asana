@@ -1,12 +1,16 @@
 {
     "name": "jdias95/laravel-asana",
-    "description": "A typed Laravel SDK for the Asana API, with webhook support.",
+    "description": "A typed Laravel SDK for the Asana API, with webhooks, event feeds, file uploads and Larastan support.",
     "keywords": [
         "laravel",
         "asana",
+        "asana-api",
+        "asana-sdk",
         "sdk",
         "api",
-        "webhooks"
+        "api-client",
+        "webhooks",
+        "larastan"
     ],
     "homepage": "https://github.com/jdias95/laravel-asana",
     "license": "MIT",
