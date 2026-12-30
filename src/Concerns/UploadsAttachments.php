@@ -6,7 +6,6 @@ use Asana\Data\Attachment;
 use Asana\Endpoints\Attachments;
 use Asana\Exceptions\AsanaException;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Str;
 
 /** @mixin Attachments */
 trait UploadsAttachments
@@ -21,12 +20,12 @@ trait UploadsAttachments
      */
     public function upload(string $parentGid, mixed $contents, string $filename, array $fields = []): Attachment
     {
-        // Asana wants other characters than plain ASCII encoded, and quotes or line breaks would break the request.
-        $needsEncoding = Str::isMatch('/[^\x20-\x7E]|"/', $filename);
+        // Asana's documentation says to URL-encode "filename", but then the file keeps that encoded name. "filename*" works for any name.
+        $disposition = 'form-data; name="file"; filename*=UTF-8\'\''.rawurlencode($filename);
 
         return $this->attach([
             ['name' => 'parent', 'contents' => $parentGid],
-            ['name' => 'file', 'contents' => $this->replayable($contents), 'filename' => $needsEncoding ? rawurlencode($filename) : $filename],
+            ['name' => 'file', 'contents' => $this->replayable($contents), 'filename' => $filename, 'headers' => ['Content-Disposition' => $disposition]],
         ], $fields);
     }
 
@@ -67,7 +66,7 @@ trait UploadsAttachments
     }
 
     /**
-     * @param  list<array{name: string, contents: resource|string, filename?: string}>  $parts
+     * @param  list<array{name: string, contents: resource|string, filename?: string, headers?: array<string, string>}>  $parts
      * @param  list<string>  $fields
      */
     private function attach(array $parts, array $fields): Attachment

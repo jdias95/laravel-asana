@@ -25,7 +25,7 @@ trait ReadsEventFeeds
     }
 
     /**
-     * What happened in a whole workspace. Leave out $sync the first time.
+     * What happened in a whole workspace. Leave out $sync the first time. Asana allows this only with the token of a service account.
      *
      * @see https://developers.asana.com/reference/getworkspaceevents
      */

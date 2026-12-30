@@ -226,7 +226,7 @@ $lastSync = $page->sync;   // keep this for next time
 $page->hasMore;            // true if you can ask again straight away
 ```
 
-`getForWorkspace()` does the same for a whole workspace.
+`getForWorkspace()` does the same for a whole workspace, but Asana allows it only with the token of a service account. With any other token it throws a `ForbiddenException`.
 
 ## Testing your app
 

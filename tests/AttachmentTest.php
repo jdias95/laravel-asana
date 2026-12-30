@@ -4,6 +4,7 @@ use Asana\Facades\Asana;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
+use Illuminate\Support\Str;
 
 it('uploads text or a stream, and sends it whole again after a 429', function (mixed $contents) {
     Sleep::fake();
@@ -20,12 +21,18 @@ it('uploads text or a stream, and sends it whole again after a 429', function (m
     }
 })->with(['text' => 'file body', 'stream' => fn () => tap(fopen('php://temp', 'r+'), fn ($s) => fwrite($s, 'file body') && rewind($s))]);
 
-it('encodes only the file names that need it', function (string $filename, string $sent) {
+it('sends any file name in the form that Asana reads correctly', function (string $filename, string $sent) {
     Http::fake(['*' => Http::response(['data' => ['gid' => '5']])]);
     Asana::attachments()->upload('1', 'file body', $filename);
 
-    Http::assertSent(fn (Request $request) => $request->hasFile('file', filename: $sent));
-})->with([['My report (1).pdf', 'My report (1).pdf'], ['a"b.pdf', 'a%22b.pdf'], ["a\r\nb.pdf", 'a%0D%0Ab.pdf']]);
+    Http::assertSent(fn (Request $request) => $request->hasFile('file', filename: $filename)
+        && Str::contains($request->body(), "Content-Disposition: form-data; name=\"file\"; filename*=UTF-8''{$sent}\r\n"));
+})->with([
+    ['My report (1).pdf', 'My%20report%20%281%29.pdf'],
+    ['résumé.pdf', 'r%C3%A9sum%C3%A9.pdf'],
+    ['100%25 "done".pdf', '100%2525%20%22done%22.pdf'],
+    ["a\r\nb.pdf", 'a%0D%0Ab.pdf'],
+]);
 
 it('attaches a link', function () {
     Http::fake(['*' => Http::response(['data' => ['gid' => '5', 'name' => 'Docs']])]);

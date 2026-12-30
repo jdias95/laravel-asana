@@ -1,5 +1,6 @@
 <?php
 
+use Asana\Exceptions\ForbiddenException;
 use Asana\Exceptions\PaymentRequiredException;
 use Asana\Facades\Asana;
 use Illuminate\Support\Facades\Config;
@@ -55,20 +56,29 @@ it('uploads a file', function () {
     $task = Asana::tasks()->create(['projects' => [$this->project], 'name' => 'With a file']);
 
     expect(Asana::attachments()->upload($task->gid, 'Hello', 'résumé.txt', fields: ['name']))->name->toBe('résumé.txt')
+        ->and(Asana::attachments()->upload($task->gid, 'Hello', '日本語 "1".txt', fields: ['name']))->name->toBe('日本語 "1".txt')
         ->and(Asana::attachments()->upload($task->gid, 'Hello', '100%25 done.txt', fields: ['name']))->name->toBe('100%25 done.txt')
         ->and(Asana::attachments()->attachUrl($task->gid, 'https://example.com', 'Example', fields: ['name']))->name->toBe('Example');
 });
 
-it('adds a member and reads the membership back', function () {
+it('reads a membership', function () {
+    // Asana makes you a member of a project that you create.
     $me = Asana::users()->get('me')->gid;
-    $membership = Asana::memberships()->create(['parent' => $this->project, 'member' => $me, 'access_level' => 'admin']);
+    $membership = Asana::memberships()->getAll(['parent' => $this->project, 'member' => $me])->sole();
 
-    expect(Asana::memberships()->get($membership->gid))->gid->toBe($membership->gid)->parent->gid->toBe($this->project);
+    expect(Asana::memberships()->get($membership->gid))->member->gid->toBe($me)->parent->gid->toBe($this->project);
 });
 
-it('starts both event feeds', function () {
-    expect(Asana::events()->getForResource($this->project))->needsFullSync->toBeTrue()->sync->not->toBeEmpty()
-        ->and(Asana::events()->getForWorkspace($this->workspace))->needsFullSync->toBeTrue()->sync->not->toBeEmpty();
+it('starts an event feed', function () {
+    expect(Asana::events()->getForResource($this->project))->needsFullSync->toBeTrue()->sync->not->toBeEmpty();
+});
+
+it('starts the event feed of a workspace, if the token is from a service account', function () {
+    try {
+        expect(Asana::events()->getForWorkspace($this->workspace))->needsFullSync->toBeTrue()->sync->not->toBeEmpty();
+    } catch (ForbiddenException $exception) {
+        expect($exception->getMessage())->toContain('Service Accounts');
+    }
 });
 
 it('accepts a list in the query', function () {

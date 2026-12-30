@@ -51,7 +51,7 @@ final readonly class Client
     /**
      * Sends a form with files. A stream must be seekable, or a retry would send the rest of it.
      *
-     * @param  list<array{name: string, contents: resource|string, filename?: string}>  $parts
+     * @param  list<array{name: string, contents: resource|string, filename?: string, headers?: array<string, string>}>  $parts
      * @param  list<string>  $fields
      * @return array<string, mixed>
      */
