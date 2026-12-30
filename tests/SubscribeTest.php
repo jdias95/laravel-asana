@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use JDias95\LaravelAsana\Data\Webhook;
 use JDias95\LaravelAsana\Exceptions\AsanaException;
 use JDias95\LaravelAsana\Exceptions\ForbiddenException;
+use JDias95\LaravelAsana\Exceptions\NotFoundException;
 use JDias95\LaravelAsana\Exceptions\ValidationException;
 use JDias95\LaravelAsana\Exceptions\WebhookException;
 use JDias95\LaravelAsana\Facades\Asana;
@@ -125,6 +126,15 @@ it('forgets a webhook that Asana has already deleted', function () {
 
     Asana::webhooks()->unsubscribe('77');
     expect(AsanaWebhook::count())->toBe(0);
+});
+
+it('reports a wrong webhook ID', function () {
+    subscribe();
+    Http::swap(new Factory);
+    Http::fake(['*' => Http::response([], 404)]);
+
+    expect(fn () => Asana::webhooks()->unsubscribe('78'))->toThrow(NotFoundException::class);
+    expect(AsanaWebhook::sole()->webhook_gid)->toBe('77');
 });
 
 it('removes the pending row after any other error', function () {

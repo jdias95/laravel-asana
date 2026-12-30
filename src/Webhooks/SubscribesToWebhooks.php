@@ -51,13 +51,18 @@ trait SubscribesToWebhooks
     /** Deletes the webhook at Asana, then forgets it here. */
     public function unsubscribe(string $webhookGid): void
     {
+        $received = AsanaWebhook::query()->where('webhook_gid', $webhookGid);
+
         try {
             $this->delete($webhookGid);
-        } catch (NotFoundException) {
-            // Already gone: Asana itself deletes a webhook that keeps failing.
+        } catch (NotFoundException $exception) {
+            // Asana itself deletes a webhook that keeps failing. If this app never had it either, the ID is wrong.
+            if ($received->doesntExist()) {
+                throw $exception;
+            }
         }
 
-        AsanaWebhook::query()->where('webhook_gid', $webhookGid)->delete();
+        $received->delete();
     }
 
     /** @param  list<array<string, mixed>>  $filters */
