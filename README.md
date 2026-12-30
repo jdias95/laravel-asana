@@ -1,0 +1,255 @@
+# Laravel Asana
+
+A typed Laravel SDK for the [Asana API](https://developers.asana.com/reference/rest-api-reference), with webhook support. It covers 270 operations, from tasks and projects to goals, custom fields and audit logs.
+
+```php
+use JDias95\LaravelAsana\Facades\Asana;
+
+$task = Asana::tasks()->create(['workspace' => $workspaceGid, 'name' => 'Launch', 'due_on' => '2027-03-01']);
+
+foreach (Asana::tasks()->getForProject($projectGid, fields: ['name', 'assignee.name']) as $task) {
+    echo $task->name, ' ', $task->assignee?->name;
+}
+```
+
+Your editor completes every method, parameter and property, and Larastan can check them.
+
+## Installation
+
+You need PHP 8.4 and Laravel 13.10, or newer.
+
+```bash
+composer require jdias95/laravel-asana
+```
+
+Create a [personal access token](https://app.asana.com/0/my-apps) and add it to `.env`:
+
+```ini
+ASANA_TOKEN=your-token
+```
+
+To change timeouts or retries, publish the config with `php artisan vendor:publish --tag=asana-config`.
+
+## Finding a method
+
+Each group of operations in [Asana's reference](https://developers.asana.com/reference/rest-api-reference) is a method on `Asana`, and each operation is a method on that. The name leaves out what the group already says:
+
+| Asana's reference | This package |
+|---|---|
+| Get a task | `Asana::tasks()->get($taskGid)` |
+| Get multiple tasks | `Asana::tasks()->getAll([...])` |
+| Get tasks from a project | `Asana::tasks()->getForProject($projectGid)` |
+| Update a task | `Asana::tasks()->update($taskGid, [...])` |
+| Add followers to a task | `Asana::tasks()->addFollowers($taskGid, [...])` |
+
+IDs come first, then the data to send, then query options, then the fields to return. Date-times can be Carbon objects. Dates without a time, such as `due_on`, are `YYYY-MM-DD` strings.
+
+## Choosing fields
+
+Asana returns only a few fields unless you name the ones you want:
+
+```php
+$task = Asana::tasks()->get($taskGid, fields: ['name', 'due_on', 'assignee.name', 'followers.name']);
+
+$task->name;
+$task->assignee?->name;
+$task->followers->pluck('name');
+```
+
+A field you did not ask for is null, just like one that is empty. `has()` tells them apart:
+
+```php
+$task->has('due_on');     // true: Asana sent it, even if it is null
+$task->has('notes');      // false: it was not requested
+$task->raw('some.path');  // the value as Asana sent it, for fields this package does not know yet
+```
+
+## Lists
+
+Lists with pages are lazy collections. Each page of 100 is requested only when you reach it, so this makes one request:
+
+```php
+$tasks = Asana::tasks()->getForProject($projectGid)->take(10);
+```
+
+Looping over a lazy list twice requests it twice. Use `collect()` to keep the results:
+
+```php
+$tasks = Asana::tasks()->getForProject($projectGid)->collect();
+```
+
+## Errors and retries
+
+Every failure is an `AsanaException`. The common ones have their own class: `ValidationException`, `AuthenticationException`, `PaymentRequiredException`, `ForbiddenException`, `NotFoundException`, `RateLimitException`, `ConnectionFailedException` and `WebhookException`.
+
+```php
+use JDias95\LaravelAsana\Exceptions\AsanaException;
+use JDias95\LaravelAsana\Exceptions\NotFoundException;
+
+try {
+    $task = Asana::tasks()->get($taskGid);
+} catch (NotFoundException) {
+    $task = null;
+} catch (AsanaException $exception) {
+    report($exception);
+    $exception->errors();    // every message Asana sent
+    $exception->response;    // the full response, if there was one
+}
+```
+
+Requests are tried up to three times. When Asana limits your requests, the package waits as long as Asana asks. If that is more than a minute, it throws instead. After a server error or a dropped connection it tries again, except when creating something, because the first attempt may have worked.
+
+In a queued job, let the queue do the waiting instead:
+
+```php
+use JDias95\LaravelAsana\Exceptions\RateLimitException;
+
+public function handle(): void
+{
+    try {
+        Asana::tasks()->retry(1)->update($this->taskGid, ['completed' => true]);
+    } catch (RateLimitException $exception) {
+        $this->release($exception->retryAfter() ?: 60);
+    }
+}
+```
+
+`retry()` and `timeout()` apply to the calls that follow them.
+
+## Several accounts
+
+```php
+Asana::withToken($user->asana_token)->tasks()->getAll(['assignee' => 'me', 'workspace' => $workspaceGid]);
+```
+
+This does not change the default token, so it is safe in queue workers and Octane.
+
+## Files
+
+Pass the file's contents, not its path. For large files, pass an open stream instead and allow more time:
+
+```php
+Asana::attachments()->upload($taskGid, File::get($path), 'report.pdf');
+
+if ($stream = Storage::readStream('recording.mp4')) {
+    Asana::attachments()->timeout(300)->upload($taskGid, $stream, 'recording.mp4');
+}
+
+Asana::attachments()->attachUrl($taskGid, 'https://example.com', 'Our website');
+```
+
+## Batches
+
+Up to 10 requests in one. Each result has its own status, and one that failed does not throw:
+
+```php
+$results = Asana::batch()->submit(['actions' => [
+    ['method' => 'get', 'relative_path' => "/tasks/{$taskGid}"],
+    ['method' => 'put', 'relative_path' => "/tasks/{$otherGid}", 'data' => ['completed' => true]],
+]]);
+
+$failed = $results->filter(fn ($result) => $result->status_code >= 400);
+```
+
+## Webhooks
+
+Turn them on by choosing an address in `.env`, then add the table:
+
+```ini
+ASANA_WEBHOOK_PATH=asana/webhook
+```
+
+```bash
+php artisan vendor:publish --tag=asana-migrations
+php artisan migrate
+```
+
+Subscribe to a project, task or other resource. The package answers Asana's handshake, stores the secret encrypted, and checks the signature of every delivery:
+
+```php
+$webhook = Asana::webhooks()->subscribe($projectGid, [
+    ['resource_type' => 'task', 'action' => 'changed', 'fields' => ['completed']],
+]);
+
+Asana::webhooks()->unsubscribe($webhook->gid);
+```
+
+Then listen for changes:
+
+```php
+use Illuminate\Contracts\Queue\ShouldQueue;
+use JDias95\LaravelAsana\Webhooks\AsanaEventReceived;
+
+class SyncTask implements ShouldQueue
+{
+    public function handle(AsanaEventReceived $received): void
+    {
+        $received->event->action;                 // changed, added, removed, deleted or undeleted
+        $received->event->resource?->gid;         // what changed
+        $received->webhook->resource_gid;         // what you subscribed to
+    }
+}
+```
+
+Good to know:
+
+- **Queue your listeners.** Asana expects an answer within 10 seconds. If a listener throws, Asana sends the whole batch again.
+- **Do not rely on webhooks alone.** Asana does not promise to deliver every event. If you cannot miss a change, also check for changes from time to time, for example with an event feed.
+- **Asana calls your app back while `subscribe()` is still running.** Your app must be reachable from the internet and able to answer a second request at the same time. `php artisan serve` cannot, unless you set `PHP_CLI_SERVER_WORKERS`.
+- **Do not call `subscribe()` inside a database transaction.** The handshake arrives on another connection, which cannot see the new row yet.
+- **Using a tunnel?** Set `ASANA_WEBHOOK_URL` to its address. Otherwise the package uses `APP_URL`.
+
+`Asana::webhooks()->create()` also exists, for webhooks that another app receives.
+
+## Event feeds
+
+Without a public address, ask Asana what changed since last time:
+
+```php
+$page = Asana::events()->getForResource($projectGid, $lastSync);
+
+if ($page->needsFullSync) {
+    // There was no sync token yet, or it expired. Read the project again.
+}
+
+foreach ($page->events as $event) {
+    // ...
+}
+
+$lastSync = $page->sync;   // keep this for next time
+$page->hasMore;            // true if you can ask again straight away
+```
+
+`getForWorkspace()` does the same for a whole workspace.
+
+## Testing your app
+
+The package uses Laravel's HTTP client, so fake that:
+
+```php
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
+
+Http::fake(['app.asana.com/*' => Http::response(['data' => ['gid' => '1', 'name' => 'Launch']])]);
+
+$task = Asana::tasks()->create(['workspace' => '2', 'name' => 'Launch']);
+
+Http::assertSent(fn (Request $request) => $request['data']['name'] === 'Launch');
+```
+
+## Larastan
+
+The array you pass to each method has a full type. Level 5 reports values of the wrong type. To also report misspelled keys, include [bleeding edge](https://phpstan.org/blog/what-is-bleeding-edge) in `phpstan.neon`:
+
+```neon
+includes:
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE). Not affiliated with Asana, Inc.
