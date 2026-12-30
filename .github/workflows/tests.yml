@@ -37,7 +37,7 @@ jobs:
       - run: composer test
 
   quality:
-    runs-on: ubuntu-latest
+    runs-on: bp-ubuntu-latest-x64-2x
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -48,7 +48,7 @@ jobs:
       - run: composer check
 
   generated:
-    runs-on: ubuntu-latest
+    runs-on: bp-ubuntu-latest-x64-2x
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
