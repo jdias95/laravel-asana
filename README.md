@@ -102,6 +102,8 @@ try {
 }
 ```
 
+Import the exception classes, as above, or start them with a backslash: `\Asana\Exceptions\NotFoundException`. PHP does not warn you when a `catch` names a class that does not exist. It just never catches anything.
+
 Requests are tried up to three times. When Asana limits your requests, the package waits as long as Asana asks. If that is more than a minute, it throws instead. After a server error or a dropped connection it tries again, except when creating something, because the first attempt may have worked.
 
 In a queued job, let the queue do the waiting instead:
