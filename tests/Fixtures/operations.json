@@ -1,0 +1,3582 @@
+[
+    {
+        "operation": "getAccessRequests",
+        "verb": "GET",
+        "path": "/access_requests",
+        "endpoint": "accessRequests",
+        "method": "getAll",
+        "arguments": [
+            {
+                "target": "1"
+            }
+        ],
+        "url": "/access_requests",
+        "returns": "AccessRequest",
+        "list": true
+    },
+    {
+        "operation": "createAccessRequest",
+        "verb": "POST",
+        "path": "/access_requests",
+        "endpoint": "accessRequests",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/access_requests",
+        "returns": "AccessRequest",
+        "list": false
+    },
+    {
+        "operation": "approveAccessRequest",
+        "verb": "POST",
+        "path": "/access_requests/{access_request_gid}/approve",
+        "endpoint": "accessRequests",
+        "method": "approve",
+        "arguments": [
+            "1"
+        ],
+        "url": "/access_requests/1/approve",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "rejectAccessRequest",
+        "verb": "POST",
+        "path": "/access_requests/{access_request_gid}/reject",
+        "endpoint": "accessRequests",
+        "method": "reject",
+        "arguments": [
+            "1"
+        ],
+        "url": "/access_requests/1/reject",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getAgentsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/agents",
+        "endpoint": "agents",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/agents",
+        "returns": "Agent",
+        "list": true
+    },
+    {
+        "operation": "getAgent",
+        "verb": "GET",
+        "path": "/agents/{agent_gid}",
+        "endpoint": "agents",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/agents/1",
+        "returns": "Agent",
+        "list": false
+    },
+    {
+        "operation": "getAiStudioRuns",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/ai_studio/runs",
+        "endpoint": "aiStudio",
+        "method": "getRuns",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/ai_studio/runs",
+        "returns": "AiStudioRun",
+        "list": true
+    },
+    {
+        "operation": "getAiStudioSeats",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/ai_studio/seats",
+        "endpoint": "aiStudio",
+        "method": "getSeats",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/ai_studio/seats",
+        "returns": "AiStudioSeat",
+        "list": true
+    },
+    {
+        "operation": "getAllocation",
+        "verb": "GET",
+        "path": "/allocations/{allocation_gid}",
+        "endpoint": "allocations",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/allocations/1",
+        "returns": "Allocation",
+        "list": false
+    },
+    {
+        "operation": "updateAllocation",
+        "verb": "PUT",
+        "path": "/allocations/{allocation_gid}",
+        "endpoint": "allocations",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/allocations/1",
+        "returns": "Allocation",
+        "list": false
+    },
+    {
+        "operation": "deleteAllocation",
+        "verb": "DELETE",
+        "path": "/allocations/{allocation_gid}",
+        "endpoint": "allocations",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/allocations/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getAllocations",
+        "verb": "GET",
+        "path": "/allocations",
+        "endpoint": "allocations",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/allocations",
+        "returns": "Allocation",
+        "list": true
+    },
+    {
+        "operation": "createAllocation",
+        "verb": "POST",
+        "path": "/allocations",
+        "endpoint": "allocations",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/allocations",
+        "returns": "Allocation",
+        "list": false
+    },
+    {
+        "operation": "getAttachment",
+        "verb": "GET",
+        "path": "/attachments/{attachment_gid}",
+        "endpoint": "attachments",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/attachments/1",
+        "returns": "Attachment",
+        "list": false
+    },
+    {
+        "operation": "deleteAttachment",
+        "verb": "DELETE",
+        "path": "/attachments/{attachment_gid}",
+        "endpoint": "attachments",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/attachments/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getAttachmentsForObject",
+        "verb": "GET",
+        "path": "/attachments",
+        "endpoint": "attachments",
+        "method": "getForObject",
+        "arguments": [
+            {
+                "parent": "1"
+            }
+        ],
+        "url": "/attachments",
+        "returns": "Attachment",
+        "list": true
+    },
+    {
+        "operation": "getAuditLogEvents",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/audit_log_events",
+        "endpoint": "auditLog",
+        "method": "getEvents",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/audit_log_events",
+        "returns": "AuditLogEvent",
+        "list": true
+    },
+    {
+        "operation": "createBatchRequest",
+        "verb": "POST",
+        "path": "/batch",
+        "endpoint": "batch",
+        "method": "submit",
+        "arguments": [
+            []
+        ],
+        "url": "/batch",
+        "returns": "Batch",
+        "list": true
+    },
+    {
+        "operation": "getBudgets",
+        "verb": "GET",
+        "path": "/budgets",
+        "endpoint": "budgets",
+        "method": "getAll",
+        "arguments": [
+            {
+                "parent": "1"
+            }
+        ],
+        "url": "/budgets",
+        "returns": "Budget",
+        "list": true
+    },
+    {
+        "operation": "createBudget",
+        "verb": "POST",
+        "path": "/budgets",
+        "endpoint": "budgets",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/budgets",
+        "returns": "Budget",
+        "list": false
+    },
+    {
+        "operation": "getBudget",
+        "verb": "GET",
+        "path": "/budgets/{budget_gid}",
+        "endpoint": "budgets",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/budgets/1",
+        "returns": "Budget",
+        "list": false
+    },
+    {
+        "operation": "updateBudget",
+        "verb": "PUT",
+        "path": "/budgets/{budget_gid}",
+        "endpoint": "budgets",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/budgets/1",
+        "returns": "Budget",
+        "list": false
+    },
+    {
+        "operation": "deleteBudget",
+        "verb": "DELETE",
+        "path": "/budgets/{budget_gid}",
+        "endpoint": "budgets",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/budgets/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getCustomFieldSettingsForProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}/custom_field_settings",
+        "endpoint": "customFieldSettings",
+        "method": "getForProject",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/custom_field_settings",
+        "returns": "CustomFieldSetting",
+        "list": true
+    },
+    {
+        "operation": "getCustomFieldSettingsForPortfolio",
+        "verb": "GET",
+        "path": "/portfolios/{portfolio_gid}/custom_field_settings",
+        "endpoint": "customFieldSettings",
+        "method": "getForPortfolio",
+        "arguments": [
+            "1"
+        ],
+        "url": "/portfolios/1/custom_field_settings",
+        "returns": "CustomFieldSetting",
+        "list": true
+    },
+    {
+        "operation": "getCustomFieldSettingsForGoal",
+        "verb": "GET",
+        "path": "/goals/{goal_gid}/custom_field_settings",
+        "endpoint": "customFieldSettings",
+        "method": "getForGoal",
+        "arguments": [
+            "1"
+        ],
+        "url": "/goals/1/custom_field_settings",
+        "returns": "CustomFieldSetting",
+        "list": true
+    },
+    {
+        "operation": "getCustomFieldSettingsForTeam",
+        "verb": "GET",
+        "path": "/teams/{team_gid}/custom_field_settings",
+        "endpoint": "customFieldSettings",
+        "method": "getForTeam",
+        "arguments": [
+            "1"
+        ],
+        "url": "/teams/1/custom_field_settings",
+        "returns": "CustomFieldSetting",
+        "list": true
+    },
+    {
+        "operation": "createCustomField",
+        "verb": "POST",
+        "path": "/custom_fields",
+        "endpoint": "customFields",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/custom_fields",
+        "returns": "CustomField",
+        "list": false
+    },
+    {
+        "operation": "getCustomField",
+        "verb": "GET",
+        "path": "/custom_fields/{custom_field_gid}",
+        "endpoint": "customFields",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/custom_fields/1",
+        "returns": "CustomField",
+        "list": false
+    },
+    {
+        "operation": "updateCustomField",
+        "verb": "PUT",
+        "path": "/custom_fields/{custom_field_gid}",
+        "endpoint": "customFields",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/custom_fields/1",
+        "returns": "CustomField",
+        "list": false
+    },
+    {
+        "operation": "deleteCustomField",
+        "verb": "DELETE",
+        "path": "/custom_fields/{custom_field_gid}",
+        "endpoint": "customFields",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/custom_fields/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getCustomFieldsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/custom_fields",
+        "endpoint": "customFields",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/custom_fields",
+        "returns": "CustomField",
+        "list": true
+    },
+    {
+        "operation": "createEnumOptionForCustomField",
+        "verb": "POST",
+        "path": "/custom_fields/{custom_field_gid}/enum_options",
+        "endpoint": "customFields",
+        "method": "createEnumOption",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/custom_fields/1/enum_options",
+        "returns": "EnumOption",
+        "list": false
+    },
+    {
+        "operation": "insertEnumOptionForCustomField",
+        "verb": "POST",
+        "path": "/custom_fields/{custom_field_gid}/enum_options/insert",
+        "endpoint": "customFields",
+        "method": "insertEnumOption",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/custom_fields/1/enum_options/insert",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "updateEnumOption",
+        "verb": "PUT",
+        "path": "/enum_options/{enum_option_gid}",
+        "endpoint": "customFields",
+        "method": "updateEnumOption",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/enum_options/1",
+        "returns": "EnumOption",
+        "list": false
+    },
+    {
+        "operation": "getCustomTypes",
+        "verb": "GET",
+        "path": "/custom_types",
+        "endpoint": "customTypes",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/custom_types",
+        "returns": "CustomType",
+        "list": true
+    },
+    {
+        "operation": "getCustomType",
+        "verb": "GET",
+        "path": "/custom_types/{custom_type_gid}",
+        "endpoint": "customTypes",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/custom_types/1",
+        "returns": "CustomType",
+        "list": false
+    },
+    {
+        "operation": "createGraphExport",
+        "verb": "POST",
+        "path": "/exports/graph",
+        "endpoint": "exports",
+        "method": "createGraph",
+        "arguments": [
+            []
+        ],
+        "url": "/exports/graph",
+        "returns": "GraphExport",
+        "list": false
+    },
+    {
+        "operation": "createResourceExport",
+        "verb": "POST",
+        "path": "/exports/resource",
+        "endpoint": "exports",
+        "method": "createResource",
+        "arguments": [
+            []
+        ],
+        "url": "/exports/resource",
+        "returns": "ResourceExport",
+        "list": false
+    },
+    {
+        "operation": "getGoalRelationship",
+        "verb": "GET",
+        "path": "/goal_relationships/{goal_relationship_gid}",
+        "endpoint": "goalRelationships",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/goal_relationships/1",
+        "returns": "GoalRelationship",
+        "list": false
+    },
+    {
+        "operation": "updateGoalRelationship",
+        "verb": "PUT",
+        "path": "/goal_relationships/{goal_relationship_gid}",
+        "endpoint": "goalRelationships",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goal_relationships/1",
+        "returns": "GoalRelationship",
+        "list": false
+    },
+    {
+        "operation": "getGoalRelationships",
+        "verb": "GET",
+        "path": "/goal_relationships",
+        "endpoint": "goalRelationships",
+        "method": "getAll",
+        "arguments": [
+            {
+                "supported_goal": "1"
+            }
+        ],
+        "url": "/goal_relationships",
+        "returns": "GoalRelationship",
+        "list": true
+    },
+    {
+        "operation": "addSupportingRelationship",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/addSupportingRelationship",
+        "endpoint": "goalRelationships",
+        "method": "addSupportingRelationship",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/addSupportingRelationship",
+        "returns": "GoalRelationship",
+        "list": false
+    },
+    {
+        "operation": "removeSupportingRelationship",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/removeSupportingRelationship",
+        "endpoint": "goalRelationships",
+        "method": "removeSupportingRelationship",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/removeSupportingRelationship",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getGoal",
+        "verb": "GET",
+        "path": "/goals/{goal_gid}",
+        "endpoint": "goals",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/goals/1",
+        "returns": "Goal",
+        "list": false
+    },
+    {
+        "operation": "updateGoal",
+        "verb": "PUT",
+        "path": "/goals/{goal_gid}",
+        "endpoint": "goals",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1",
+        "returns": "Goal",
+        "list": false
+    },
+    {
+        "operation": "deleteGoal",
+        "verb": "DELETE",
+        "path": "/goals/{goal_gid}",
+        "endpoint": "goals",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/goals/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getGoals",
+        "verb": "GET",
+        "path": "/goals",
+        "endpoint": "goals",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/goals",
+        "returns": "Goal",
+        "list": true
+    },
+    {
+        "operation": "createGoal",
+        "verb": "POST",
+        "path": "/goals",
+        "endpoint": "goals",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/goals",
+        "returns": "Goal",
+        "list": false
+    },
+    {
+        "operation": "createGoalMetric",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/setMetric",
+        "endpoint": "goals",
+        "method": "createMetric",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/setMetric",
+        "returns": "Goal",
+        "list": false
+    },
+    {
+        "operation": "updateGoalMetric",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/setMetricCurrentValue",
+        "endpoint": "goals",
+        "method": "updateMetric",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/setMetricCurrentValue",
+        "returns": "Goal",
+        "list": false
+    },
+    {
+        "operation": "addFollowers",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/addFollowers",
+        "endpoint": "goals",
+        "method": "addFollowers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/addFollowers",
+        "returns": "Goal",
+        "list": false
+    },
+    {
+        "operation": "removeFollowers",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/removeFollowers",
+        "endpoint": "goals",
+        "method": "removeFollowers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/removeFollowers",
+        "returns": "Goal",
+        "list": false
+    },
+    {
+        "operation": "getParentGoalsForGoal",
+        "verb": "GET",
+        "path": "/goals/{goal_gid}/parentGoals",
+        "endpoint": "goals",
+        "method": "getParents",
+        "arguments": [
+            "1"
+        ],
+        "url": "/goals/1/parentGoals",
+        "returns": "Goal",
+        "list": true
+    },
+    {
+        "operation": "addCustomFieldSettingForGoal",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/addCustomFieldSetting",
+        "endpoint": "goals",
+        "method": "addCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/addCustomFieldSetting",
+        "returns": "CustomFieldSetting",
+        "list": false
+    },
+    {
+        "operation": "removeCustomFieldSettingForGoal",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/removeCustomFieldSetting",
+        "endpoint": "goals",
+        "method": "removeCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/removeCustomFieldSetting",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getJob",
+        "verb": "GET",
+        "path": "/jobs/{job_gid}",
+        "endpoint": "jobs",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/jobs/1",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getMemberships",
+        "verb": "GET",
+        "path": "/memberships",
+        "endpoint": "memberships",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/memberships",
+        "returns": "Membership",
+        "list": true
+    },
+    {
+        "operation": "createMembership",
+        "verb": "POST",
+        "path": "/memberships",
+        "endpoint": "memberships",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/memberships",
+        "returns": "Membership",
+        "list": false
+    },
+    {
+        "operation": "getMembership",
+        "verb": "GET",
+        "path": "/memberships/{membership_gid}",
+        "endpoint": "memberships",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/memberships/1",
+        "returns": "Membership",
+        "list": false
+    },
+    {
+        "operation": "updateMembership",
+        "verb": "PUT",
+        "path": "/memberships/{membership_gid}",
+        "endpoint": "memberships",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/memberships/1",
+        "returns": "Membership",
+        "list": false
+    },
+    {
+        "operation": "deleteMembership",
+        "verb": "DELETE",
+        "path": "/memberships/{membership_gid}",
+        "endpoint": "memberships",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/memberships/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getNotificationsForUser",
+        "verb": "GET",
+        "path": "/users/{user_gid}/notifications",
+        "endpoint": "notifications",
+        "method": "getForUser",
+        "arguments": [
+            "1",
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/users/1/notifications",
+        "returns": "Notification",
+        "list": true
+    },
+    {
+        "operation": "markNotificationsReadForUser",
+        "verb": "POST",
+        "path": "/users/{user_gid}/notifications/markRead",
+        "endpoint": "notifications",
+        "method": "markReadForUser",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/users/1/notifications/markRead",
+        "returns": "MarkNotifications",
+        "list": false
+    },
+    {
+        "operation": "markNotificationsUnreadForUser",
+        "verb": "POST",
+        "path": "/users/{user_gid}/notifications/markUnread",
+        "endpoint": "notifications",
+        "method": "markUnreadForUser",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/users/1/notifications/markUnread",
+        "returns": "MarkNotifications",
+        "list": false
+    },
+    {
+        "operation": "getOooEntry",
+        "verb": "GET",
+        "path": "/ooo_entries/{ooo_entry_gid}",
+        "endpoint": "oooEntries",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/ooo_entries/1",
+        "returns": "OooEntry",
+        "list": false
+    },
+    {
+        "operation": "updateOooEntry",
+        "verb": "PUT",
+        "path": "/ooo_entries/{ooo_entry_gid}",
+        "endpoint": "oooEntries",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/ooo_entries/1",
+        "returns": "OooEntry",
+        "list": false
+    },
+    {
+        "operation": "deleteOooEntry",
+        "verb": "DELETE",
+        "path": "/ooo_entries/{ooo_entry_gid}",
+        "endpoint": "oooEntries",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/ooo_entries/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getOooEntries",
+        "verb": "GET",
+        "path": "/ooo_entries",
+        "endpoint": "oooEntries",
+        "method": "getAll",
+        "arguments": [
+            {
+                "user": "1",
+                "workspace": "1"
+            }
+        ],
+        "url": "/ooo_entries",
+        "returns": "OooEntry",
+        "list": true
+    },
+    {
+        "operation": "createOooEntry",
+        "verb": "POST",
+        "path": "/ooo_entries",
+        "endpoint": "oooEntries",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/ooo_entries",
+        "returns": "OooEntry",
+        "list": false
+    },
+    {
+        "operation": "createOrganizationExport",
+        "verb": "POST",
+        "path": "/organization_exports",
+        "endpoint": "organizationExports",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/organization_exports",
+        "returns": "OrganizationExport",
+        "list": false
+    },
+    {
+        "operation": "getOrganizationExport",
+        "verb": "GET",
+        "path": "/organization_exports/{organization_export_gid}",
+        "endpoint": "organizationExports",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/organization_exports/1",
+        "returns": "OrganizationExport",
+        "list": false
+    },
+    {
+        "operation": "getPortfolioMemberships",
+        "verb": "GET",
+        "path": "/portfolio_memberships",
+        "endpoint": "portfolioMemberships",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/portfolio_memberships",
+        "returns": "DeprecatedPortfolioMembership",
+        "list": true
+    },
+    {
+        "operation": "getPortfolioMembership",
+        "verb": "GET",
+        "path": "/portfolio_memberships/{portfolio_membership_gid}",
+        "endpoint": "portfolioMemberships",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/portfolio_memberships/1",
+        "returns": "DeprecatedPortfolioMembership",
+        "list": false
+    },
+    {
+        "operation": "getPortfolioMembershipsForPortfolio",
+        "verb": "GET",
+        "path": "/portfolios/{portfolio_gid}/portfolio_memberships",
+        "endpoint": "portfolioMemberships",
+        "method": "getForPortfolio",
+        "arguments": [
+            "1"
+        ],
+        "url": "/portfolios/1/portfolio_memberships",
+        "returns": "DeprecatedPortfolioMembership",
+        "list": true
+    },
+    {
+        "operation": "getPortfolios",
+        "verb": "GET",
+        "path": "/portfolios",
+        "endpoint": "portfolios",
+        "method": "getAll",
+        "arguments": [
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/portfolios",
+        "returns": "Portfolio",
+        "list": true
+    },
+    {
+        "operation": "createPortfolio",
+        "verb": "POST",
+        "path": "/portfolios",
+        "endpoint": "portfolios",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/portfolios",
+        "returns": "Portfolio",
+        "list": false
+    },
+    {
+        "operation": "getPortfolio",
+        "verb": "GET",
+        "path": "/portfolios/{portfolio_gid}",
+        "endpoint": "portfolios",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/portfolios/1",
+        "returns": "Portfolio",
+        "list": false
+    },
+    {
+        "operation": "updatePortfolio",
+        "verb": "PUT",
+        "path": "/portfolios/{portfolio_gid}",
+        "endpoint": "portfolios",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1",
+        "returns": "Portfolio",
+        "list": false
+    },
+    {
+        "operation": "deletePortfolio",
+        "verb": "DELETE",
+        "path": "/portfolios/{portfolio_gid}",
+        "endpoint": "portfolios",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/portfolios/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getItemsForPortfolio",
+        "verb": "GET",
+        "path": "/portfolios/{portfolio_gid}/items",
+        "endpoint": "portfolios",
+        "method": "getItems",
+        "arguments": [
+            "1"
+        ],
+        "url": "/portfolios/1/items",
+        "returns": "PortfolioItem",
+        "list": true
+    },
+    {
+        "operation": "addItemForPortfolio",
+        "verb": "POST",
+        "path": "/portfolios/{portfolio_gid}/addItem",
+        "endpoint": "portfolios",
+        "method": "addItem",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1/addItem",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "removeItemForPortfolio",
+        "verb": "POST",
+        "path": "/portfolios/{portfolio_gid}/removeItem",
+        "endpoint": "portfolios",
+        "method": "removeItem",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1/removeItem",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "addCustomFieldSettingForPortfolio",
+        "verb": "POST",
+        "path": "/portfolios/{portfolio_gid}/addCustomFieldSetting",
+        "endpoint": "portfolios",
+        "method": "addCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1/addCustomFieldSetting",
+        "returns": "CustomFieldSetting",
+        "list": false
+    },
+    {
+        "operation": "removeCustomFieldSettingForPortfolio",
+        "verb": "POST",
+        "path": "/portfolios/{portfolio_gid}/removeCustomFieldSetting",
+        "endpoint": "portfolios",
+        "method": "removeCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1/removeCustomFieldSetting",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "addMembersForPortfolio",
+        "verb": "POST",
+        "path": "/portfolios/{portfolio_gid}/addMembers",
+        "endpoint": "portfolios",
+        "method": "addMembers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1/addMembers",
+        "returns": "Portfolio",
+        "list": false
+    },
+    {
+        "operation": "removeMembersForPortfolio",
+        "verb": "POST",
+        "path": "/portfolios/{portfolio_gid}/removeMembers",
+        "endpoint": "portfolios",
+        "method": "removeMembers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1/removeMembers",
+        "returns": "Portfolio",
+        "list": false
+    },
+    {
+        "operation": "duplicatePortfolio",
+        "verb": "POST",
+        "path": "/portfolios/{portfolio_gid}/duplicate",
+        "endpoint": "portfolios",
+        "method": "duplicate",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/portfolios/1/duplicate",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getProjectBrief",
+        "verb": "GET",
+        "path": "/project_briefs/{project_brief_gid}",
+        "endpoint": "projectBriefs",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_briefs/1",
+        "returns": "ProjectBrief",
+        "list": false
+    },
+    {
+        "operation": "updateProjectBrief",
+        "verb": "PUT",
+        "path": "/project_briefs/{project_brief_gid}",
+        "endpoint": "projectBriefs",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/project_briefs/1",
+        "returns": "ProjectBrief",
+        "list": false
+    },
+    {
+        "operation": "deleteProjectBrief",
+        "verb": "DELETE",
+        "path": "/project_briefs/{project_brief_gid}",
+        "endpoint": "projectBriefs",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_briefs/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "createProjectBrief",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/project_briefs",
+        "endpoint": "projectBriefs",
+        "method": "create",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/project_briefs",
+        "returns": "ProjectBrief",
+        "list": false
+    },
+    {
+        "operation": "getProjectMembership",
+        "verb": "GET",
+        "path": "/project_memberships/{project_membership_gid}",
+        "endpoint": "projectMemberships",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_memberships/1",
+        "returns": "ProjectMembershipNormal",
+        "list": false
+    },
+    {
+        "operation": "getProjectMembershipsForProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}/project_memberships",
+        "endpoint": "projectMemberships",
+        "method": "getForProject",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/project_memberships",
+        "returns": "ProjectMembership",
+        "list": true
+    },
+    {
+        "operation": "getProjectPortfolioSetting",
+        "verb": "GET",
+        "path": "/project_portfolio_settings/{project_portfolio_setting_gid}",
+        "endpoint": "projectPortfolioSettings",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_portfolio_settings/1",
+        "returns": "ProjectPortfolioSetting",
+        "list": false
+    },
+    {
+        "operation": "updateProjectPortfolioSetting",
+        "verb": "PUT",
+        "path": "/project_portfolio_settings/{project_portfolio_setting_gid}",
+        "endpoint": "projectPortfolioSettings",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/project_portfolio_settings/1",
+        "returns": "ProjectPortfolioSetting",
+        "list": false
+    },
+    {
+        "operation": "getProjectPortfolioSettingsForProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}/project_portfolio_settings",
+        "endpoint": "projectPortfolioSettings",
+        "method": "getForProject",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/project_portfolio_settings",
+        "returns": "ProjectPortfolioSetting",
+        "list": true
+    },
+    {
+        "operation": "getProjectPortfolioSettingsForPortfolio",
+        "verb": "GET",
+        "path": "/portfolios/{portfolio_gid}/project_portfolio_settings",
+        "endpoint": "projectPortfolioSettings",
+        "method": "getForPortfolio",
+        "arguments": [
+            "1"
+        ],
+        "url": "/portfolios/1/project_portfolio_settings",
+        "returns": "ProjectPortfolioSetting",
+        "list": true
+    },
+    {
+        "operation": "getProjectStatus",
+        "verb": "GET",
+        "path": "/project_statuses/{project_status_gid}",
+        "endpoint": "projectStatuses",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_statuses/1",
+        "returns": "ProjectStatus",
+        "list": false
+    },
+    {
+        "operation": "deleteProjectStatus",
+        "verb": "DELETE",
+        "path": "/project_statuses/{project_status_gid}",
+        "endpoint": "projectStatuses",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_statuses/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getProjectStatusesForProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}/project_statuses",
+        "endpoint": "projectStatuses",
+        "method": "getForProject",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/project_statuses",
+        "returns": "ProjectStatus",
+        "list": true
+    },
+    {
+        "operation": "createProjectStatusForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/project_statuses",
+        "endpoint": "projectStatuses",
+        "method": "createForProject",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/project_statuses",
+        "returns": "ProjectStatus",
+        "list": false
+    },
+    {
+        "operation": "getProjectTemplate",
+        "verb": "GET",
+        "path": "/project_templates/{project_template_gid}",
+        "endpoint": "projectTemplates",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_templates/1",
+        "returns": "ProjectTemplate",
+        "list": false
+    },
+    {
+        "operation": "deleteProjectTemplate",
+        "verb": "DELETE",
+        "path": "/project_templates/{project_template_gid}",
+        "endpoint": "projectTemplates",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/project_templates/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getProjectTemplates",
+        "verb": "GET",
+        "path": "/project_templates",
+        "endpoint": "projectTemplates",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/project_templates",
+        "returns": "ProjectTemplate",
+        "list": true
+    },
+    {
+        "operation": "getProjectTemplatesForTeam",
+        "verb": "GET",
+        "path": "/teams/{team_gid}/project_templates",
+        "endpoint": "projectTemplates",
+        "method": "getForTeam",
+        "arguments": [
+            "1"
+        ],
+        "url": "/teams/1/project_templates",
+        "returns": "ProjectTemplate",
+        "list": true
+    },
+    {
+        "operation": "instantiateProject",
+        "verb": "POST",
+        "path": "/project_templates/{project_template_gid}/instantiateProject",
+        "endpoint": "projectTemplates",
+        "method": "instantiate",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/project_templates/1/instantiateProject",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getProjects",
+        "verb": "GET",
+        "path": "/projects",
+        "endpoint": "projects",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/projects",
+        "returns": "Project",
+        "list": true
+    },
+    {
+        "operation": "createProject",
+        "verb": "POST",
+        "path": "/projects",
+        "endpoint": "projects",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/projects",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "getProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}",
+        "endpoint": "projects",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "updateProject",
+        "verb": "PUT",
+        "path": "/projects/{project_gid}",
+        "endpoint": "projects",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "deleteProject",
+        "verb": "DELETE",
+        "path": "/projects/{project_gid}",
+        "endpoint": "projects",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "duplicateProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/duplicate",
+        "endpoint": "projects",
+        "method": "duplicate",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/duplicate",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getProjectsForTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}/projects",
+        "endpoint": "projects",
+        "method": "getForTask",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/projects",
+        "returns": "Project",
+        "list": true
+    },
+    {
+        "operation": "getProjectsForTeam",
+        "verb": "GET",
+        "path": "/teams/{team_gid}/projects",
+        "endpoint": "projects",
+        "method": "getForTeam",
+        "arguments": [
+            "1"
+        ],
+        "url": "/teams/1/projects",
+        "returns": "Project",
+        "list": true
+    },
+    {
+        "operation": "createProjectForTeam",
+        "verb": "POST",
+        "path": "/teams/{team_gid}/projects",
+        "endpoint": "projects",
+        "method": "createForTeam",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/teams/1/projects",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "getProjectsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/projects",
+        "endpoint": "projects",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/projects",
+        "returns": "Project",
+        "list": true
+    },
+    {
+        "operation": "createProjectForWorkspace",
+        "verb": "POST",
+        "path": "/workspaces/{workspace_gid}/projects",
+        "endpoint": "projects",
+        "method": "createForWorkspace",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/workspaces/1/projects",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "searchProjectsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/projects/search",
+        "endpoint": "projects",
+        "method": "search",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/projects/search",
+        "returns": "Project",
+        "list": true
+    },
+    {
+        "operation": "addCustomFieldSettingForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/addCustomFieldSetting",
+        "endpoint": "projects",
+        "method": "addCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/addCustomFieldSetting",
+        "returns": "CustomFieldSetting",
+        "list": false
+    },
+    {
+        "operation": "removeCustomFieldSettingForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/removeCustomFieldSetting",
+        "endpoint": "projects",
+        "method": "removeCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/removeCustomFieldSetting",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getTaskCountsForProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}/task_counts",
+        "endpoint": "projects",
+        "method": "getTaskCounts",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/task_counts",
+        "returns": "TaskCount",
+        "list": false
+    },
+    {
+        "operation": "addMembersForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/addMembers",
+        "endpoint": "projects",
+        "method": "addMembers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/addMembers",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "removeMembersForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/removeMembers",
+        "endpoint": "projects",
+        "method": "removeMembers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/removeMembers",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "addFollowersForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/addFollowers",
+        "endpoint": "projects",
+        "method": "addFollowers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/addFollowers",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "removeFollowersForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/removeFollowers",
+        "endpoint": "projects",
+        "method": "removeFollowers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/removeFollowers",
+        "returns": "Project",
+        "list": false
+    },
+    {
+        "operation": "projectSaveAsTemplate",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/saveAsTemplate",
+        "endpoint": "projects",
+        "method": "saveAsTemplate",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/saveAsTemplate",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "rollupProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/rollup",
+        "endpoint": "projects",
+        "method": "rollup",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/rollup",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getRates",
+        "verb": "GET",
+        "path": "/rates",
+        "endpoint": "rates",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/rates",
+        "returns": "RateOrPlaceholder",
+        "list": true
+    },
+    {
+        "operation": "createRate",
+        "verb": "POST",
+        "path": "/rates",
+        "endpoint": "rates",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/rates",
+        "returns": "Rate",
+        "list": false
+    },
+    {
+        "operation": "getRate",
+        "verb": "GET",
+        "path": "/rates/{rate_gid}",
+        "endpoint": "rates",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/rates/1",
+        "returns": "Rate",
+        "list": false
+    },
+    {
+        "operation": "updateRate",
+        "verb": "PUT",
+        "path": "/rates/{rate_gid}",
+        "endpoint": "rates",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/rates/1",
+        "returns": "Rate",
+        "list": false
+    },
+    {
+        "operation": "deleteRate",
+        "verb": "DELETE",
+        "path": "/rates/{rate_gid}",
+        "endpoint": "rates",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/rates/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getReactionsOnObject",
+        "verb": "GET",
+        "path": "/reactions",
+        "endpoint": "reactions",
+        "method": "getForObject",
+        "arguments": [
+            {
+                "target": "1",
+                "emoji_base": "1"
+            }
+        ],
+        "url": "/reactions",
+        "returns": "Reaction",
+        "list": true
+    },
+    {
+        "operation": "getRecordsForTable",
+        "verb": "GET",
+        "path": "/tables/{table_gid}/records",
+        "endpoint": "records",
+        "method": "getForTable",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tables/1/records",
+        "returns": "RecordItem",
+        "list": true
+    },
+    {
+        "operation": "searchRecordsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/records/search",
+        "endpoint": "records",
+        "method": "search",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/records/search",
+        "returns": "RecordItem",
+        "list": true
+    },
+    {
+        "operation": "createRecord",
+        "verb": "POST",
+        "path": "/records",
+        "endpoint": "records",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/records",
+        "returns": "RecordItem",
+        "list": false
+    },
+    {
+        "operation": "getRecord",
+        "verb": "GET",
+        "path": "/records/{record_gid}",
+        "endpoint": "records",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/records/1",
+        "returns": "RecordItem",
+        "list": false
+    },
+    {
+        "operation": "updateRecord",
+        "verb": "PUT",
+        "path": "/records/{record_gid}",
+        "endpoint": "records",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/records/1",
+        "returns": "RecordItem",
+        "list": false
+    },
+    {
+        "operation": "deleteRecord",
+        "verb": "DELETE",
+        "path": "/records/{record_gid}",
+        "endpoint": "records",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/records/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getRoles",
+        "verb": "GET",
+        "path": "/roles",
+        "endpoint": "roles",
+        "method": "getAll",
+        "arguments": [
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/roles",
+        "returns": "RbacRole",
+        "list": true
+    },
+    {
+        "operation": "createRole",
+        "verb": "POST",
+        "path": "/roles",
+        "endpoint": "roles",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/roles",
+        "returns": "RbacRole",
+        "list": false
+    },
+    {
+        "operation": "getRole",
+        "verb": "GET",
+        "path": "/roles/{role_gid}",
+        "endpoint": "roles",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/roles/1",
+        "returns": "RbacRole",
+        "list": false
+    },
+    {
+        "operation": "updateRole",
+        "verb": "PUT",
+        "path": "/roles/{role_gid}",
+        "endpoint": "roles",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/roles/1",
+        "returns": "RbacRole",
+        "list": false
+    },
+    {
+        "operation": "deleteRole",
+        "verb": "DELETE",
+        "path": "/roles/{role_gid}",
+        "endpoint": "roles",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/roles/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "triggerRule",
+        "verb": "POST",
+        "path": "/rule_triggers/{rule_trigger_gid}/run",
+        "endpoint": "rules",
+        "method": "trigger",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/rule_triggers/1/run",
+        "returns": "RuleTrigger",
+        "list": false
+    },
+    {
+        "operation": "getSection",
+        "verb": "GET",
+        "path": "/sections/{section_gid}",
+        "endpoint": "sections",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/sections/1",
+        "returns": "Section",
+        "list": false
+    },
+    {
+        "operation": "updateSection",
+        "verb": "PUT",
+        "path": "/sections/{section_gid}",
+        "endpoint": "sections",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/sections/1",
+        "returns": "Section",
+        "list": false
+    },
+    {
+        "operation": "deleteSection",
+        "verb": "DELETE",
+        "path": "/sections/{section_gid}",
+        "endpoint": "sections",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/sections/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getSectionsForProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}/sections",
+        "endpoint": "sections",
+        "method": "getForProject",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/sections",
+        "returns": "Section",
+        "list": true
+    },
+    {
+        "operation": "createSectionForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/sections",
+        "endpoint": "sections",
+        "method": "createForProject",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/sections",
+        "returns": "Section",
+        "list": false
+    },
+    {
+        "operation": "addTaskForSection",
+        "verb": "POST",
+        "path": "/sections/{section_gid}/addTask",
+        "endpoint": "sections",
+        "method": "addTask",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/sections/1/addTask",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "insertSectionForProject",
+        "verb": "POST",
+        "path": "/projects/{project_gid}/sections/insert",
+        "endpoint": "sections",
+        "method": "insertForProject",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/projects/1/sections/insert",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getStatus",
+        "verb": "GET",
+        "path": "/status_updates/{status_update_gid}",
+        "endpoint": "statusUpdates",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/status_updates/1",
+        "returns": "StatusUpdate",
+        "list": false
+    },
+    {
+        "operation": "deleteStatus",
+        "verb": "DELETE",
+        "path": "/status_updates/{status_update_gid}",
+        "endpoint": "statusUpdates",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/status_updates/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getStatusesForObject",
+        "verb": "GET",
+        "path": "/status_updates",
+        "endpoint": "statusUpdates",
+        "method": "getForObject",
+        "arguments": [
+            {
+                "parent": "1"
+            }
+        ],
+        "url": "/status_updates",
+        "returns": "StatusUpdate",
+        "list": true
+    },
+    {
+        "operation": "createStatusForObject",
+        "verb": "POST",
+        "path": "/status_updates",
+        "endpoint": "statusUpdates",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/status_updates",
+        "returns": "StatusUpdate",
+        "list": false
+    },
+    {
+        "operation": "getStory",
+        "verb": "GET",
+        "path": "/stories/{story_gid}",
+        "endpoint": "stories",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/stories/1",
+        "returns": "Story",
+        "list": false
+    },
+    {
+        "operation": "updateStory",
+        "verb": "PUT",
+        "path": "/stories/{story_gid}",
+        "endpoint": "stories",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/stories/1",
+        "returns": "Story",
+        "list": false
+    },
+    {
+        "operation": "deleteStory",
+        "verb": "DELETE",
+        "path": "/stories/{story_gid}",
+        "endpoint": "stories",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/stories/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getStoriesForTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}/stories",
+        "endpoint": "stories",
+        "method": "getForTask",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/stories",
+        "returns": "Story",
+        "list": true
+    },
+    {
+        "operation": "createStoryForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/stories",
+        "endpoint": "stories",
+        "method": "createForTask",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/stories",
+        "returns": "Story",
+        "list": false
+    },
+    {
+        "operation": "getStoriesForRecord",
+        "verb": "GET",
+        "path": "/records/{record_gid}/stories",
+        "endpoint": "stories",
+        "method": "getForRecord",
+        "arguments": [
+            "1"
+        ],
+        "url": "/records/1/stories",
+        "returns": "Story",
+        "list": true
+    },
+    {
+        "operation": "createStoryForRecord",
+        "verb": "POST",
+        "path": "/records/{record_gid}/stories",
+        "endpoint": "stories",
+        "method": "createForRecord",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/records/1/stories",
+        "returns": "Story",
+        "list": false
+    },
+    {
+        "operation": "getStoriesForGoal",
+        "verb": "GET",
+        "path": "/goals/{goal_gid}/stories",
+        "endpoint": "stories",
+        "method": "getForGoal",
+        "arguments": [
+            "1"
+        ],
+        "url": "/goals/1/stories",
+        "returns": "Story",
+        "list": true
+    },
+    {
+        "operation": "createStoryForGoal",
+        "verb": "POST",
+        "path": "/goals/{goal_gid}/stories",
+        "endpoint": "stories",
+        "method": "createForGoal",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/goals/1/stories",
+        "returns": "Story",
+        "list": false
+    },
+    {
+        "operation": "getTablesForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/tables",
+        "endpoint": "tables",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/tables",
+        "returns": "Table",
+        "list": true
+    },
+    {
+        "operation": "createTable",
+        "verb": "POST",
+        "path": "/tables",
+        "endpoint": "tables",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/tables",
+        "returns": "Table",
+        "list": false
+    },
+    {
+        "operation": "getTable",
+        "verb": "GET",
+        "path": "/tables/{table_gid}",
+        "endpoint": "tables",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tables/1",
+        "returns": "Table",
+        "list": false
+    },
+    {
+        "operation": "updateTable",
+        "verb": "PUT",
+        "path": "/tables/{table_gid}",
+        "endpoint": "tables",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tables/1",
+        "returns": "Table",
+        "list": false
+    },
+    {
+        "operation": "deleteTable",
+        "verb": "DELETE",
+        "path": "/tables/{table_gid}",
+        "endpoint": "tables",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tables/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "addCustomFieldSettingForTable",
+        "verb": "POST",
+        "path": "/tables/{table_gid}/addCustomFieldSetting",
+        "endpoint": "tables",
+        "method": "addCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tables/1/addCustomFieldSetting",
+        "returns": "CustomFieldTableSetting",
+        "list": false
+    },
+    {
+        "operation": "removeCustomFieldSettingForTable",
+        "verb": "POST",
+        "path": "/tables/{table_gid}/removeCustomFieldSetting",
+        "endpoint": "tables",
+        "method": "removeCustomFieldSetting",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tables/1/removeCustomFieldSetting",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getCustomFieldSettingsForTable",
+        "verb": "GET",
+        "path": "/tables/{table_gid}/custom_field_settings",
+        "endpoint": "tables",
+        "method": "getCustomFieldSettings",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tables/1/custom_field_settings",
+        "returns": "CustomFieldTableSetting",
+        "list": true
+    },
+    {
+        "operation": "getTags",
+        "verb": "GET",
+        "path": "/tags",
+        "endpoint": "tags",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/tags",
+        "returns": "Tag",
+        "list": true
+    },
+    {
+        "operation": "createTag",
+        "verb": "POST",
+        "path": "/tags",
+        "endpoint": "tags",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/tags",
+        "returns": "Tag",
+        "list": false
+    },
+    {
+        "operation": "getTag",
+        "verb": "GET",
+        "path": "/tags/{tag_gid}",
+        "endpoint": "tags",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tags/1",
+        "returns": "Tag",
+        "list": false
+    },
+    {
+        "operation": "updateTag",
+        "verb": "PUT",
+        "path": "/tags/{tag_gid}",
+        "endpoint": "tags",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tags/1",
+        "returns": "Tag",
+        "list": false
+    },
+    {
+        "operation": "deleteTag",
+        "verb": "DELETE",
+        "path": "/tags/{tag_gid}",
+        "endpoint": "tags",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tags/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getTagsForTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}/tags",
+        "endpoint": "tags",
+        "method": "getForTask",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/tags",
+        "returns": "Tag",
+        "list": true
+    },
+    {
+        "operation": "getTagsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/tags",
+        "endpoint": "tags",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/tags",
+        "returns": "Tag",
+        "list": true
+    },
+    {
+        "operation": "createTagForWorkspace",
+        "verb": "POST",
+        "path": "/workspaces/{workspace_gid}/tags",
+        "endpoint": "tags",
+        "method": "createForWorkspace",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/workspaces/1/tags",
+        "returns": "Tag",
+        "list": false
+    },
+    {
+        "operation": "getTaskTemplates",
+        "verb": "GET",
+        "path": "/task_templates",
+        "endpoint": "taskTemplates",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/task_templates",
+        "returns": "TaskTemplate",
+        "list": true
+    },
+    {
+        "operation": "getTaskTemplate",
+        "verb": "GET",
+        "path": "/task_templates/{task_template_gid}",
+        "endpoint": "taskTemplates",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/task_templates/1",
+        "returns": "TaskTemplate",
+        "list": false
+    },
+    {
+        "operation": "deleteTaskTemplate",
+        "verb": "DELETE",
+        "path": "/task_templates/{task_template_gid}",
+        "endpoint": "taskTemplates",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/task_templates/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "instantiateTask",
+        "verb": "POST",
+        "path": "/task_templates/{task_template_gid}/instantiateTask",
+        "endpoint": "taskTemplates",
+        "method": "instantiate",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/task_templates/1/instantiateTask",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getTasks",
+        "verb": "GET",
+        "path": "/tasks",
+        "endpoint": "tasks",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/tasks",
+        "returns": "Task",
+        "list": true
+    },
+    {
+        "operation": "createTask",
+        "verb": "POST",
+        "path": "/tasks",
+        "endpoint": "tasks",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/tasks",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "getTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}",
+        "endpoint": "tasks",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "updateTask",
+        "verb": "PUT",
+        "path": "/tasks/{task_gid}",
+        "endpoint": "tasks",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "deleteTask",
+        "verb": "DELETE",
+        "path": "/tasks/{task_gid}",
+        "endpoint": "tasks",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "duplicateTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/duplicate",
+        "endpoint": "tasks",
+        "method": "duplicate",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/duplicate",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getTasksForProject",
+        "verb": "GET",
+        "path": "/projects/{project_gid}/tasks",
+        "endpoint": "tasks",
+        "method": "getForProject",
+        "arguments": [
+            "1"
+        ],
+        "url": "/projects/1/tasks",
+        "returns": "Task",
+        "list": true
+    },
+    {
+        "operation": "getTasksForSection",
+        "verb": "GET",
+        "path": "/sections/{section_gid}/tasks",
+        "endpoint": "tasks",
+        "method": "getForSection",
+        "arguments": [
+            "1"
+        ],
+        "url": "/sections/1/tasks",
+        "returns": "Task",
+        "list": true
+    },
+    {
+        "operation": "getTasksForTag",
+        "verb": "GET",
+        "path": "/tags/{tag_gid}/tasks",
+        "endpoint": "tasks",
+        "method": "getForTag",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tags/1/tasks",
+        "returns": "Task",
+        "list": true
+    },
+    {
+        "operation": "getTasksForUserTaskList",
+        "verb": "GET",
+        "path": "/user_task_lists/{user_task_list_gid}/tasks",
+        "endpoint": "tasks",
+        "method": "getForUserTaskList",
+        "arguments": [
+            "1"
+        ],
+        "url": "/user_task_lists/1/tasks",
+        "returns": "Task",
+        "list": true
+    },
+    {
+        "operation": "getSubtasksForTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}/subtasks",
+        "endpoint": "tasks",
+        "method": "getSubtasks",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/subtasks",
+        "returns": "Task",
+        "list": true
+    },
+    {
+        "operation": "createSubtaskForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/subtasks",
+        "endpoint": "tasks",
+        "method": "createSubtask",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/subtasks",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "setParentForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/setParent",
+        "endpoint": "tasks",
+        "method": "setParent",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/setParent",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "getDependenciesForTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}/dependencies",
+        "endpoint": "tasks",
+        "method": "getDependencies",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/dependencies",
+        "returns": "TaskDependency",
+        "list": true
+    },
+    {
+        "operation": "addDependenciesForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/addDependencies",
+        "endpoint": "tasks",
+        "method": "addDependencies",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/addDependencies",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "removeDependenciesForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/removeDependencies",
+        "endpoint": "tasks",
+        "method": "removeDependencies",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/removeDependencies",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getDependentsForTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}/dependents",
+        "endpoint": "tasks",
+        "method": "getDependents",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/dependents",
+        "returns": "TaskDependency",
+        "list": true
+    },
+    {
+        "operation": "addDependentsForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/addDependents",
+        "endpoint": "tasks",
+        "method": "addDependents",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/addDependents",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "removeDependentsForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/removeDependents",
+        "endpoint": "tasks",
+        "method": "removeDependents",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/removeDependents",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "addProjectForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/addProject",
+        "endpoint": "tasks",
+        "method": "addProject",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/addProject",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "removeProjectForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/removeProject",
+        "endpoint": "tasks",
+        "method": "removeProject",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/removeProject",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "addTagForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/addTag",
+        "endpoint": "tasks",
+        "method": "addTag",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/addTag",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "removeTagForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/removeTag",
+        "endpoint": "tasks",
+        "method": "removeTag",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/removeTag",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "addFollowersForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/addFollowers",
+        "endpoint": "tasks",
+        "method": "addFollowers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/addFollowers",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "removeFollowerForTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/removeFollowers",
+        "endpoint": "tasks",
+        "method": "removeFollowers",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/removeFollowers",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "rollupTask",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/rollup",
+        "endpoint": "tasks",
+        "method": "rollup",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/rollup",
+        "returns": "Job",
+        "list": false
+    },
+    {
+        "operation": "getTaskForCustomID",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/tasks/custom_id/{custom_id}",
+        "endpoint": "tasks",
+        "method": "getByCustomId",
+        "arguments": [
+            "1",
+            "1"
+        ],
+        "url": "/workspaces/1/tasks/custom_id/1",
+        "returns": "Task",
+        "list": false
+    },
+    {
+        "operation": "searchTasksForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/tasks/search",
+        "endpoint": "tasks",
+        "method": "search",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/tasks/search",
+        "returns": "Task",
+        "list": true
+    },
+    {
+        "operation": "getTeamMembership",
+        "verb": "GET",
+        "path": "/team_memberships/{team_membership_gid}",
+        "endpoint": "teamMemberships",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/team_memberships/1",
+        "returns": "TeamMembership",
+        "list": false
+    },
+    {
+        "operation": "getTeamMemberships",
+        "verb": "GET",
+        "path": "/team_memberships",
+        "endpoint": "teamMemberships",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/team_memberships",
+        "returns": "TeamMembership",
+        "list": true
+    },
+    {
+        "operation": "getTeamMembershipsForTeam",
+        "verb": "GET",
+        "path": "/teams/{team_gid}/team_memberships",
+        "endpoint": "teamMemberships",
+        "method": "getForTeam",
+        "arguments": [
+            "1"
+        ],
+        "url": "/teams/1/team_memberships",
+        "returns": "TeamMembership",
+        "list": true
+    },
+    {
+        "operation": "getTeamMembershipsForUser",
+        "verb": "GET",
+        "path": "/users/{user_gid}/team_memberships",
+        "endpoint": "teamMemberships",
+        "method": "getForUser",
+        "arguments": [
+            "1",
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/users/1/team_memberships",
+        "returns": "TeamMembership",
+        "list": true
+    },
+    {
+        "operation": "createTeam",
+        "verb": "POST",
+        "path": "/teams",
+        "endpoint": "teams",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/teams",
+        "returns": "Team",
+        "list": false
+    },
+    {
+        "operation": "getTeam",
+        "verb": "GET",
+        "path": "/teams/{team_gid}",
+        "endpoint": "teams",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/teams/1",
+        "returns": "Team",
+        "list": false
+    },
+    {
+        "operation": "updateTeam",
+        "verb": "PUT",
+        "path": "/teams/{team_gid}",
+        "endpoint": "teams",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/teams/1",
+        "returns": "Team",
+        "list": false
+    },
+    {
+        "operation": "getTeamsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/teams",
+        "endpoint": "teams",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/teams",
+        "returns": "Team",
+        "list": true
+    },
+    {
+        "operation": "getTeamsForUser",
+        "verb": "GET",
+        "path": "/users/{user_gid}/teams",
+        "endpoint": "teams",
+        "method": "getForUser",
+        "arguments": [
+            "1",
+            {
+                "organization": "1"
+            }
+        ],
+        "url": "/users/1/teams",
+        "returns": "Team",
+        "list": true
+    },
+    {
+        "operation": "addUserForTeam",
+        "verb": "POST",
+        "path": "/teams/{team_gid}/addUser",
+        "endpoint": "teams",
+        "method": "addUser",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/teams/1/addUser",
+        "returns": "TeamMembership",
+        "list": false
+    },
+    {
+        "operation": "removeUserForTeam",
+        "verb": "POST",
+        "path": "/teams/{team_gid}/removeUser",
+        "endpoint": "teams",
+        "method": "removeUser",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/teams/1/removeUser",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getTimePeriod",
+        "verb": "GET",
+        "path": "/time_periods/{time_period_gid}",
+        "endpoint": "timePeriods",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/time_periods/1",
+        "returns": "TimePeriod",
+        "list": false
+    },
+    {
+        "operation": "getTimePeriods",
+        "verb": "GET",
+        "path": "/time_periods",
+        "endpoint": "timePeriods",
+        "method": "getAll",
+        "arguments": [
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/time_periods",
+        "returns": "TimePeriod",
+        "list": true
+    },
+    {
+        "operation": "getTimeTrackingCategory",
+        "verb": "GET",
+        "path": "/time_tracking_categories/{time_tracking_category_gid}",
+        "endpoint": "timeTrackingCategories",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/time_tracking_categories/1",
+        "returns": "TimeTrackingCategory",
+        "list": false
+    },
+    {
+        "operation": "updateTimeTrackingCategory",
+        "verb": "PUT",
+        "path": "/time_tracking_categories/{time_tracking_category_gid}",
+        "endpoint": "timeTrackingCategories",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/time_tracking_categories/1",
+        "returns": "TimeTrackingCategory",
+        "list": false
+    },
+    {
+        "operation": "deleteTimeTrackingCategory",
+        "verb": "DELETE",
+        "path": "/time_tracking_categories/{time_tracking_category_gid}",
+        "endpoint": "timeTrackingCategories",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/time_tracking_categories/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getTimeTrackingEntriesForTimeTrackingCategory",
+        "verb": "GET",
+        "path": "/time_tracking_categories/{time_tracking_category_gid}/time_tracking_entries",
+        "endpoint": "timeTrackingCategories",
+        "method": "getTimeTrackingEntries",
+        "arguments": [
+            "1"
+        ],
+        "url": "/time_tracking_categories/1/time_tracking_entries",
+        "returns": "TimeTrackingEntry",
+        "list": true
+    },
+    {
+        "operation": "getTimeTrackingCategories",
+        "verb": "GET",
+        "path": "/time_tracking_categories",
+        "endpoint": "timeTrackingCategories",
+        "method": "getAll",
+        "arguments": [
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/time_tracking_categories",
+        "returns": "TimeTrackingCategory",
+        "list": true
+    },
+    {
+        "operation": "createTimeTrackingCategory",
+        "verb": "POST",
+        "path": "/time_tracking_categories",
+        "endpoint": "timeTrackingCategories",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/time_tracking_categories",
+        "returns": "TimeTrackingCategory",
+        "list": false
+    },
+    {
+        "operation": "getTimeTrackingEntriesForTask",
+        "verb": "GET",
+        "path": "/tasks/{task_gid}/time_tracking_entries",
+        "endpoint": "timeTrackingEntries",
+        "method": "getForTask",
+        "arguments": [
+            "1"
+        ],
+        "url": "/tasks/1/time_tracking_entries",
+        "returns": "TimeTrackingEntry",
+        "list": true
+    },
+    {
+        "operation": "createTimeTrackingEntry",
+        "verb": "POST",
+        "path": "/tasks/{task_gid}/time_tracking_entries",
+        "endpoint": "timeTrackingEntries",
+        "method": "create",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/tasks/1/time_tracking_entries",
+        "returns": "TimeTrackingEntry",
+        "list": false
+    },
+    {
+        "operation": "getTimeTrackingEntry",
+        "verb": "GET",
+        "path": "/time_tracking_entries/{time_tracking_entry_gid}",
+        "endpoint": "timeTrackingEntries",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/time_tracking_entries/1",
+        "returns": "TimeTrackingEntry",
+        "list": false
+    },
+    {
+        "operation": "updateTimeTrackingEntry",
+        "verb": "PUT",
+        "path": "/time_tracking_entries/{time_tracking_entry_gid}",
+        "endpoint": "timeTrackingEntries",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/time_tracking_entries/1",
+        "returns": "TimeTrackingEntry",
+        "list": false
+    },
+    {
+        "operation": "deleteTimeTrackingEntry",
+        "verb": "DELETE",
+        "path": "/time_tracking_entries/{time_tracking_entry_gid}",
+        "endpoint": "timeTrackingEntries",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/time_tracking_entries/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getTimeTrackingEntries",
+        "verb": "GET",
+        "path": "/time_tracking_entries",
+        "endpoint": "timeTrackingEntries",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/time_tracking_entries",
+        "returns": "TimeTrackingEntry",
+        "list": true
+    },
+    {
+        "operation": "getTimesheetApprovalStatus",
+        "verb": "GET",
+        "path": "/timesheet_approval_statuses/{timesheet_approval_status_gid}",
+        "endpoint": "timesheetApprovalStatuses",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/timesheet_approval_statuses/1",
+        "returns": "TimesheetApprovalStatus",
+        "list": false
+    },
+    {
+        "operation": "updateTimesheetApprovalStatus",
+        "verb": "PUT",
+        "path": "/timesheet_approval_statuses/{timesheet_approval_status_gid}",
+        "endpoint": "timesheetApprovalStatuses",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/timesheet_approval_statuses/1",
+        "returns": "TimesheetApprovalStatus",
+        "list": false
+    },
+    {
+        "operation": "getTimesheetApprovalStatuses",
+        "verb": "GET",
+        "path": "/timesheet_approval_statuses",
+        "endpoint": "timesheetApprovalStatuses",
+        "method": "getAll",
+        "arguments": [
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/timesheet_approval_statuses",
+        "returns": "TimesheetApprovalStatus",
+        "list": true
+    },
+    {
+        "operation": "createTimesheetApprovalStatus",
+        "verb": "POST",
+        "path": "/timesheet_approval_statuses",
+        "endpoint": "timesheetApprovalStatuses",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/timesheet_approval_statuses",
+        "returns": "TimesheetApprovalStatus",
+        "list": false
+    },
+    {
+        "operation": "typeaheadForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/typeahead",
+        "endpoint": "typeahead",
+        "method": "search",
+        "arguments": [
+            "1",
+            {
+                "resource_type": "1"
+            }
+        ],
+        "url": "/workspaces/1/typeahead",
+        "returns": "Reference",
+        "list": true
+    },
+    {
+        "operation": "getUserTaskList",
+        "verb": "GET",
+        "path": "/user_task_lists/{user_task_list_gid}",
+        "endpoint": "userTaskLists",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/user_task_lists/1",
+        "returns": "UserTaskList",
+        "list": false
+    },
+    {
+        "operation": "getUserTaskListForUser",
+        "verb": "GET",
+        "path": "/users/{user_gid}/user_task_list",
+        "endpoint": "userTaskLists",
+        "method": "getForUser",
+        "arguments": [
+            "1",
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/users/1/user_task_list",
+        "returns": "UserTaskList",
+        "list": false
+    },
+    {
+        "operation": "getUsers",
+        "verb": "GET",
+        "path": "/users",
+        "endpoint": "users",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/users",
+        "returns": "User",
+        "list": true
+    },
+    {
+        "operation": "getUser",
+        "verb": "GET",
+        "path": "/users/{user_gid}",
+        "endpoint": "users",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/users/1",
+        "returns": "User",
+        "list": false
+    },
+    {
+        "operation": "updateUser",
+        "verb": "PUT",
+        "path": "/users/{user_gid}",
+        "endpoint": "users",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/users/1",
+        "returns": "User",
+        "list": false
+    },
+    {
+        "operation": "getFavoritesForUser",
+        "verb": "GET",
+        "path": "/users/{user_gid}/favorites",
+        "endpoint": "users",
+        "method": "getFavorites",
+        "arguments": [
+            "1",
+            {
+                "resource_type": "1",
+                "workspace": "1"
+            }
+        ],
+        "url": "/users/1/favorites",
+        "returns": "Reference",
+        "list": true
+    },
+    {
+        "operation": "getUsersForTeam",
+        "verb": "GET",
+        "path": "/teams/{team_gid}/users",
+        "endpoint": "users",
+        "method": "getForTeam",
+        "arguments": [
+            "1"
+        ],
+        "url": "/teams/1/users",
+        "returns": "User",
+        "list": true
+    },
+    {
+        "operation": "getUsersForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/users",
+        "endpoint": "users",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/users",
+        "returns": "User",
+        "list": true
+    },
+    {
+        "operation": "getUserForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/users/{user_gid}",
+        "endpoint": "users",
+        "method": "getOneForWorkspace",
+        "arguments": [
+            "1",
+            "1"
+        ],
+        "url": "/workspaces/1/users/1",
+        "returns": "User",
+        "list": false
+    },
+    {
+        "operation": "updateUserForWorkspace",
+        "verb": "PUT",
+        "path": "/workspaces/{workspace_gid}/users/{user_gid}",
+        "endpoint": "users",
+        "method": "updateForWorkspace",
+        "arguments": [
+            "1",
+            "1",
+            []
+        ],
+        "url": "/workspaces/1/users/1",
+        "returns": "User",
+        "list": false
+    },
+    {
+        "operation": "getWebhooks",
+        "verb": "GET",
+        "path": "/webhooks",
+        "endpoint": "webhooks",
+        "method": "getAll",
+        "arguments": [
+            {
+                "workspace": "1"
+            }
+        ],
+        "url": "/webhooks",
+        "returns": "Webhook",
+        "list": true
+    },
+    {
+        "operation": "createWebhook",
+        "verb": "POST",
+        "path": "/webhooks",
+        "endpoint": "webhooks",
+        "method": "create",
+        "arguments": [
+            []
+        ],
+        "url": "/webhooks",
+        "returns": "Webhook",
+        "list": false
+    },
+    {
+        "operation": "getWebhook",
+        "verb": "GET",
+        "path": "/webhooks/{webhook_gid}",
+        "endpoint": "webhooks",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/webhooks/1",
+        "returns": "Webhook",
+        "list": false
+    },
+    {
+        "operation": "updateWebhook",
+        "verb": "PUT",
+        "path": "/webhooks/{webhook_gid}",
+        "endpoint": "webhooks",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/webhooks/1",
+        "returns": "Webhook",
+        "list": false
+    },
+    {
+        "operation": "deleteWebhook",
+        "verb": "DELETE",
+        "path": "/webhooks/{webhook_gid}",
+        "endpoint": "webhooks",
+        "method": "delete",
+        "arguments": [
+            "1"
+        ],
+        "url": "/webhooks/1",
+        "returns": "void",
+        "list": false
+    },
+    {
+        "operation": "getWorkspaceMembership",
+        "verb": "GET",
+        "path": "/workspace_memberships/{workspace_membership_gid}",
+        "endpoint": "workspaceMemberships",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspace_memberships/1",
+        "returns": "WorkspaceMembership",
+        "list": false
+    },
+    {
+        "operation": "getWorkspaceMembershipsForUser",
+        "verb": "GET",
+        "path": "/users/{user_gid}/workspace_memberships",
+        "endpoint": "workspaceMemberships",
+        "method": "getForUser",
+        "arguments": [
+            "1"
+        ],
+        "url": "/users/1/workspace_memberships",
+        "returns": "WorkspaceMembership",
+        "list": true
+    },
+    {
+        "operation": "getWorkspaceMembershipsForWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}/workspace_memberships",
+        "endpoint": "workspaceMemberships",
+        "method": "getForWorkspace",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1/workspace_memberships",
+        "returns": "WorkspaceMembership",
+        "list": true
+    },
+    {
+        "operation": "getWorkspaces",
+        "verb": "GET",
+        "path": "/workspaces",
+        "endpoint": "workspaces",
+        "method": "getAll",
+        "arguments": [],
+        "url": "/workspaces",
+        "returns": "Workspace",
+        "list": true
+    },
+    {
+        "operation": "getWorkspace",
+        "verb": "GET",
+        "path": "/workspaces/{workspace_gid}",
+        "endpoint": "workspaces",
+        "method": "get",
+        "arguments": [
+            "1"
+        ],
+        "url": "/workspaces/1",
+        "returns": "Workspace",
+        "list": false
+    },
+    {
+        "operation": "updateWorkspace",
+        "verb": "PUT",
+        "path": "/workspaces/{workspace_gid}",
+        "endpoint": "workspaces",
+        "method": "update",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/workspaces/1",
+        "returns": "Workspace",
+        "list": false
+    },
+    {
+        "operation": "addUserForWorkspace",
+        "verb": "POST",
+        "path": "/workspaces/{workspace_gid}/addUser",
+        "endpoint": "workspaces",
+        "method": "addUser",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/workspaces/1/addUser",
+        "returns": "User",
+        "list": false
+    },
+    {
+        "operation": "removeUserForWorkspace",
+        "verb": "POST",
+        "path": "/workspaces/{workspace_gid}/removeUser",
+        "endpoint": "workspaces",
+        "method": "removeUser",
+        "arguments": [
+            "1",
+            []
+        ],
+        "url": "/workspaces/1/removeUser",
+        "returns": "void",
+        "list": false
+    }
+]

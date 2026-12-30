@@ -1,0 +1,3 @@
+providers:
+  - Asana\AsanaServiceProvider
+  - Asana\Generator\GeneratorServiceProvider

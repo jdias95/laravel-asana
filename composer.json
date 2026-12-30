@@ -1,0 +1,85 @@
+{
+    "name": "jdias95/laravel-asana",
+    "description": "A typed Laravel SDK for the Asana API, with webhook support.",
+    "keywords": [
+        "laravel",
+        "asana",
+        "sdk",
+        "api",
+        "webhooks"
+    ],
+    "homepage": "https://github.com/jdias95/laravel-asana",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Joshua Dias"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/jdias95/laravel-asana/issues",
+        "source": "https://github.com/jdias95/laravel-asana"
+    },
+    "require": {
+        "php": "^8.4",
+        "illuminate/container": "^13.10",
+        "illuminate/contracts": "^13.10",
+        "illuminate/database": "^13.10",
+        "illuminate/http": "^13.10",
+        "illuminate/queue": "^13.10",
+        "illuminate/routing": "^13.10",
+        "illuminate/support": "^13.10"
+    },
+    "require-dev": {
+        "heyosseus/sloppy": "^1.8",
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.0",
+        "symfony/translation": "^7.4 || ^8.0",
+        "symfony/yaml": "^7.4 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Asana\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Asana\\Generator\\": "generator/",
+            "Asana\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest --parallel",
+        "coverage": [
+            "@putenv XDEBUG_MODE=coverage",
+            "pest --parallel --coverage --min=100"
+        ],
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "slop": "sloppy scan --config=sloppy.php",
+        "generate": "@php -d memory_limit=1G vendor/bin/testbench asana:generate",
+        "check": [
+            "pint --test",
+            "@analyse",
+            "@slop",
+            "@coverage"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "aliases": {
+                "Asana": "Asana\\Facades\\Asana"
+            },
+            "providers": [
+                "Asana\\AsanaServiceProvider"
+            ]
+        }
+    }
+}

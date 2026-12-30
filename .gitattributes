@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+/.github            export-ignore
+/generator          export-ignore
+/tests              export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/phpstan.neon       export-ignore
+/phpunit.xml.dist   export-ignore
+/sloppy.php         export-ignore
+/testbench.yaml     export-ignore
+/CONTRIBUTING.md    export-ignore
+
+/src/Data/**                      linguist-generated=true
+/src/Endpoints/**                 linguist-generated=true
+/src/Facades/**                   linguist-generated=true
+/src/ProvidesEndpoints.php        linguist-generated=true
+/tests/Fixtures/operations.json   linguist-generated=true
+/tests/Fixtures/samples.json      linguist-generated=true
