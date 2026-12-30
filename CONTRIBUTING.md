@@ -34,7 +34,7 @@ If the generator meets something it does not understand, it stops and names the 
 
 - New operations and fields are a minor release.
 - When Asana deprecates an operation, its method stays and gains `@deprecated`.
-- Removing or renaming a method or property is a major release. If Asana removes something sooner, move the old method into a trait marked `@deprecated`, or hold the update.
+- From 1.0, removing or renaming a method or property is a major release. If Asana removes something sooner, move the old method into a trait marked `@deprecated`, or hold the update.
 - The generator refuses to rename a released method unless `acceptedRenames` lists it.
 
 ## Live tests

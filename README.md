@@ -1,6 +1,9 @@
 # Laravel Asana
 
-A typed Laravel SDK for the [Asana API](https://developers.asana.com/reference/rest-api-reference), with webhook support. It covers 270 operations, from tasks and projects to goals, custom fields and audit logs.
+[![Latest version](https://img.shields.io/packagist/v/jdias95/laravel-asana)](https://packagist.org/packages/jdias95/laravel-asana)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jdias95/laravel-asana/tests.yml?branch=main&label=tests)](https://github.com/jdias95/laravel-asana/actions/workflows/tests.yml)
+
+A typed Laravel SDK for the [Asana API](https://developers.asana.com/reference/rest-api-reference), with webhook support. It covers everything from tasks and projects to goals, custom fields and audit logs, except Asana Command, which is still in early access.
 
 ```php
 use Asana\Facades\Asana;
@@ -28,7 +31,9 @@ Create a [personal access token](https://app.asana.com/0/my-apps) and add it to 
 ASANA_TOKEN=your-token
 ```
 
-To change timeouts or retries, publish the config with `php artisan vendor:publish --tag=asana-config`.
+To check it and find your workspace's ID, run `Asana::workspaces()->getAll()->pluck('name', 'gid')->all()` in Tinker.
+
+To change timeouts or retries, or to choose when [a change Asana has announced](https://developers.asana.com/docs/deprecations) applies to you, publish the config with `php artisan vendor:publish --tag=asana-config`.
 
 ## Finding a method
 
@@ -44,9 +49,11 @@ Each group of operations in [Asana's reference](https://developers.asana.com/ref
 
 IDs come first, then the data to send, then query options, then the fields to return. Date-times can be Carbon objects. Dates without a time, such as `due_on`, are `YYYY-MM-DD` strings.
 
+Every method links to its page in Asana's reference. To go the other way, search the package for the end of that page's address, such as `addfollowersfortask`.
+
 ## Choosing fields
 
-Asana returns only a few fields unless you name the ones you want:
+Asana returns [only a few fields](https://developers.asana.com/docs/inputoutput-options) unless you name the ones you want:
 
 ```php
 $task = Asana::tasks()->get($taskGid, fields: ['name', 'due_on', 'assignee.name', 'followers.name']);
@@ -62,6 +69,30 @@ A field you did not ask for is null, just like one that is empty. `has()` tells 
 $task->has('due_on');     // true: Asana sent it, even if it is null
 $task->has('notes');      // false: it was not requested
 $task->raw('some.path');  // the value as Asana sent it, for fields this package does not know yet
+```
+
+## Custom fields
+
+Values are keyed by the field's ID:
+
+```php
+Asana::tasks()->update($taskGid, ['custom_fields' => [
+    $textGid => 'Signed',
+    $choiceGid => $optionGid,              // several choices or people: a list of IDs
+    $dateGid => ['date' => '2027-03-01'],  // or ['date_time' => Date::now()]
+    $numberGid => null,                    // clears the field
+]]);
+
+$task = Asana::tasks()->get($taskGid, fields: ['custom_fields.name', 'custom_fields.display_value']);
+$task->custom_fields->firstWhere('name', 'Status')?->display_value;
+
+Asana::tasks()->search($workspaceGid, ["custom_fields.{$choiceGid}.value" => $optionGid]);
+```
+
+To find the IDs of a project's fields and their options:
+
+```php
+Asana::customFieldSettings()->getForProject($projectGid, fields: ['custom_field.name', 'custom_field.enum_options.name']);
 ```
 
 ## Lists
@@ -80,7 +111,7 @@ $tasks = Asana::tasks()->getForProject($projectGid)->collect();
 
 `limit` sets the size of each page, not of the whole list. Asana itself cuts a few lists short without saying so:
 
-- `search()` returns one page of at most 100 results.
+- `search()` returns only one page. Pass `'limit' => 100` to make it as long as Asana allows.
 - `users()->getForWorkspace()` and `getForTeam()` stop at 2,000 people. `users()->getAll(['workspace' => $workspaceGid])` returns everyone.
 
 ## Errors and retries
@@ -102,9 +133,9 @@ try {
 }
 ```
 
-Import the exception classes, as above, or start them with a backslash: `\Asana\Exceptions\NotFoundException`. PHP does not warn you when a `catch` names a class that does not exist. It just never catches anything.
+Import these classes, as above, or start them with a backslash. PHP does not warn about a class it cannot find in a `catch`: it just never catches anything.
 
-Requests are tried up to three times. When Asana limits your requests, the package waits as long as Asana asks. If that is more than a minute, it throws instead. After a server error or a dropped connection it tries again, except when creating something, because the first attempt may have worked.
+Requests are tried up to three times. When Asana [limits your requests](https://developers.asana.com/docs/rate-limits), the package waits as long as Asana asks. If that is more than a minute, it throws instead. After a server error or a dropped connection it tries again, except for POST requests, such as creating something, because the first attempt may have worked.
 
 In a queued job, let the queue do the waiting instead:
 
@@ -130,6 +161,8 @@ Asana::withToken($user->asana_token)->tasks()->getAll(['assignee' => 'me', 'work
 ```
 
 This does not change the default token, so it is safe in queue workers and Octane. Changing `asana.token` in the config while the app runs has no effect.
+
+OAuth access tokens work too. They [last an hour](https://developers.asana.com/docs/oauth), and this package does not refresh them.
 
 ## Files
 
@@ -171,7 +204,7 @@ php artisan vendor:publish --tag=asana-migrations
 php artisan migrate
 ```
 
-Subscribe to a project, task or other resource. The package answers Asana's handshake, stores the secret encrypted, and checks the signature of every delivery:
+Subscribe to a project or task. A workspace, team, portfolio or goal [needs at least one filter](https://developers.asana.com/docs/webhooks-guide). The package answers Asana's handshake, stores the secret encrypted, and checks the signature of every delivery:
 
 ```php
 $webhook = Asana::webhooks()->subscribe($projectGid, [
@@ -201,9 +234,9 @@ class SyncTask implements ShouldQueue
 Good to know:
 
 - **Queue your listeners.** Asana expects an answer within 10 seconds. If a listener throws, Asana sends the whole batch again.
-- **Do not rely on webhooks alone.** Asana does not promise to deliver every event. Event feeds have the same gaps. If you cannot miss a change, also read the project or task itself from time to time.
-- **Asana calls your app back while `subscribe()` is still running.** Your app must be reachable from the internet and able to answer a second request at the same time. Laravel Herd and other real web servers can. `php artisan serve` cannot on Windows. Elsewhere, set `PHP_CLI_SERVER_WORKERS=4` and add `--no-reload`.
-- **A webhook can disappear.** Asana deletes one whose deliveries keep failing. `Asana::webhooks()->getAll(['workspace' => $workspaceGid])` lists those that still exist.
+- **Do not rely on webhooks alone.** Asana does not promise to deliver every event, and event feeds have the same gaps. If you cannot miss a change, also read the project or task from time to time.
+- **Asana calls your app back while `subscribe()` is still running.** Your app must be reachable from the internet and able to answer a second request meanwhile. Laravel Herd can. `php artisan serve` cannot on Windows, and elsewhere needs `PHP_CLI_SERVER_WORKERS=4` and `--no-reload`.
+- **A webhook can disappear.** Asana deletes one whose deliveries fail for 24 hours. `Asana::webhooks()->getAll(['workspace' => $workspaceGid])` lists those that still exist.
 - **Do not call `subscribe()` inside a database transaction.** The handshake arrives on another connection, which cannot see the new row yet.
 - **Using a tunnel?** Set `ASANA_WEBHOOK_URL` to its address. Otherwise the package uses `APP_URL`.
 
@@ -228,7 +261,7 @@ $lastSync = $page->sync;   // keep this for next time
 $page->hasMore;            // true if you can ask again straight away
 ```
 
-`getForWorkspace()` does the same for a whole workspace, but Asana allows it only with the token of a service account. With any other token it throws a `ForbiddenException`.
+`getForWorkspace()` does the same for a whole workspace, but only with the token of a service account.
 
 ## Testing your app
 
@@ -245,16 +278,18 @@ $task = Asana::tasks()->create(['workspace' => '2', 'name' => 'Launch']);
 Http::assertSent(fn (Request $request) => $request['data']['name'] === 'Launch');
 ```
 
-Every reply needs `data`, even when the method returns nothing: `Http::response(['data' => []])`.
+Even a faked request needs a token, so add `<env name="ASANA_TOKEN" value="test"/>` to `phpunit.xml`. Every reply needs `data`: a record with a `gid`, a list of them, or `[]` when the method returns nothing.
 
 ## Larastan
 
-The array you pass to each method has a full type. Level 5 reports values of the wrong type. To also report misspelled keys, include [bleeding edge](https://phpstan.org/blog/what-is-bleeding-edge) in `phpstan.neon`:
+Level 5 reports values of the wrong type in the arrays you pass. To also report misspelled keys, include [bleeding edge](https://phpstan.org/blog/what-is-bleeding-edge) in `phpstan.neon`:
 
 ```neon
 includes:
     - phar://phpstan.phar/conf/bleedingEdge.neon
 ```
+
+The options of `search()` are not checked, because they can include custom fields.
 
 ## Contributing
 
