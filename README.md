@@ -3,7 +3,9 @@
 [![Latest version](https://img.shields.io/packagist/v/jdias95/laravel-asana)](https://packagist.org/packages/jdias95/laravel-asana)
 [![Tests](https://img.shields.io/github/actions/workflow/status/jdias95/laravel-asana/tests.yml?branch=main&label=tests)](https://github.com/jdias95/laravel-asana/actions/workflows/tests.yml)
 
-A typed Laravel SDK for the [Asana API](https://developers.asana.com/reference/rest-api-reference), with webhook support. It covers everything from tasks and projects to goals, custom fields and audit logs, except Asana Command, which is still in early access.
+A typed Laravel package for the [Asana API](https://developers.asana.com/reference/rest-api-reference), with webhook support. It covers everything from tasks and projects to goals, custom fields and audit logs, except Asana Command, which is still in early access.
+
+Asana [no longer supports its own PHP SDK](https://developers.asana.com/docs/php). This package is generated from Asana's own API specification.
 
 ```php
 use Asana\Facades\Asana;

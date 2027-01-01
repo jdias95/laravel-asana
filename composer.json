@@ -3,12 +3,15 @@
     "description": "A typed Laravel SDK for the Asana API, with webhooks, event feeds, file uploads and Larastan support.",
     "keywords": [
         "laravel",
+        "php",
         "asana",
         "asana-api",
         "asana-sdk",
         "sdk",
+        "php-sdk",
         "api",
         "api-client",
+        "client",
         "webhooks",
         "larastan"
     ],

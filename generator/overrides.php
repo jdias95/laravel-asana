@@ -78,7 +78,7 @@ return [
     // Data classes that handwritten code needs.
     'classes' => ['Attachment', 'Event'],
 
-    // Operations that may change their method name, by operation ID. Only for a major release.
+    // Operations that may change their method name, by operation ID. Only for a breaking release.
     'acceptedRenames' => [],
 
 ];

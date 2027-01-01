@@ -32,9 +32,10 @@ If the generator meets something it does not understand, it stops and names the 
 
 ## Versions
 
-- New operations and fields are a minor release.
+- Until 1.0, new operations and fields are a patch release and breaking changes are a minor one, because Composer does not update apps from 0.1 to 0.2 by itself.
+- From 1.0, new operations and fields are a minor release, and removing or renaming a method or property is a major one.
 - When Asana deprecates an operation, its method stays and gains `@deprecated`.
-- From 1.0, removing or renaming a method or property is a major release. If Asana removes something sooner, move the old method into a trait marked `@deprecated`, or hold the update.
+- If Asana removes something before the next breaking release, move the old method into a trait marked `@deprecated`, or hold the update.
 - The generator refuses to rename a released method unless `acceptedRenames` lists it.
 
 ## Live tests

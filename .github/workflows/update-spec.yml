@@ -54,7 +54,7 @@ jobs:
             gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/changes.md"
           fi
 
-          gh label create breaking --color B60205 --description 'Needs a major release' --force
+          gh label create breaking --color B60205 --description 'Needs a breaking release' --force
           if grep --quiet 'This update is breaking' "$RUNNER_TEMP/changes.md"; then
             gh pr edit "$BRANCH" --add-label breaking
           else
